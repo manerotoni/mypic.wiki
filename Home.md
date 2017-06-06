@@ -281,8 +281,7 @@ Specifies stage positions. Coordinates with respect to upper left corner of the 
 ----------- | ------ 
 `X1;X2;X3;...` | X positions with respect to left corner in pixels
 `Y1;Y2;Y3;...` | Y positions with respect to upper corner  in pixels
-`Z1;Z2;Z3;...`  | Z positions with respect to bottom slice in pixels
-
+`Z1;Z2;Z3;...`  | Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used.
 
 ####Keys **fcsX**, **fcsY**, **fcsZ**
 
@@ -293,7 +292,7 @@ Specifies FCS scanner positions. Coordinates with respect to upper left corner o
 ----------- | ------ 
 `X1;X2;X3;...` | X positions with respect to left corner in pixels
 `Y1;Y2;Y3;...` | Y positions with respect to upper corner  in pixels
-`Z1;Z2;Z3;...`  | Z positions with respect to bottom slice in pixels
+`Z1;Z2;Z3;...`  | Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used. 
 
 
 <a name="rois"></a>
@@ -314,4 +313,33 @@ For an ellipse specify 3 points: the center of the ellipse and a point on axis1 
 
 ## <a name= trigger></a> Trigger1 and Trigger2 pipelines
 
-The pipelines Trigger1/2 are only executed when the  command trigger1 or trigger2 is received through the windows registry. 
+The pipelines **Trigger1/2** are only executed when the  command ```trigger1``` or ```trigger2``` is received through the windows registry [**CodeMic**](#codemic).  A typical workflow is a multi-position low-resolution imaging using the **Default** pipeline. When objects of interest are detected using online image analysis then the **Trigger1/2** pipeline is started with position(s) specified using the registry keys [XYZ](#xyz). Several imaging/stage positions can be passed to the macro simultaneously, these will be imaged one after the other. 
+
+Multiple imaging positions can also be specified sequentially. In this case the **Trigger1/2** pipelines start when stage positions are specified within a time interval or when a maximal number of positions has been reached. If no XYZ coordinates are specified then imaging is performed at the current stage and focus position of the **Default** pipeline. When all repetitions of all positions are finished the imaging continues with the  **Default** pipeline. The setup of the pipelines is similar as for the default pipeline. Within a **Trigger1/2** pipeline additional online image analysis steps can be specified. 
+
+
+Trigger1/2 | Explanations of the buttons
+-----------------|----------------------------
+<img src="./images/PipCon_trigger1.PNG" width = "400px"> |  1. Specify order of tasks as for Default pipeline <br/> 2. Specify whether to further process some of the imaging jobs <br/> 3. Specify repetitions  <br/> 4. Start pipeline after one position has been specified and **max. waiting (sec)** interval has elapsed<br/> 5.  Start pipeline when at least **max # Pts** stage positions have been specified.  <br/> 6. If **Keep parent position** is unchecked then the stage position of the **Default** pipeline from which the trigger has been released is deleted. This option is useful to avoid triggering repeated false positives from the same position. 
+
+# Example workflows with MyPiC
+Here we provide examples of workflows that can be performed using MyPiC. The strength of the tool is in combination with the communication of an image analysis tool. Here we use an imageJ based tool that can be obtained from ....
+
+## Without adaptive feedback
+### Reflection based Autofocus and imaging
+
+### Intensity center of mass based tracking
+
+
+## Using adaptive feedback
+
+
+### Object based tracking in 4D 
+
+### Adaptive feedback rare event detection 
+
+### Adaptive feedback automated FC(C)S of single cells
+
+### Object based tracking in 4D and FC(C)S  
+
+### Automated fluorescence recovery after photobleaching experiments
