@@ -312,21 +312,43 @@ Workflows without adaptive feedback do not require any further program.
 
 
 ## Without adaptive feedback
-### Reflection based Autofocus and imaging
-Define 
+### Glass based reflection autofocus and imaging
+In this workflow at each repetition the microscope acquires a XZ scan and Z-position of the reflection line. Then imaging is performed at a certain offset from this estimated position. 
+In MyPiC set in the Default pipeline as first task AF with processing **Center of Mass (thr)** and **Track Z**. The second task is LR. Specify a Z-offset value to achieve the required distance from the cover glass. 
+
+> For the XZ glass-reflection scane do not use `Fast Z line`. This mode is not precise enough. 
+
+Define an autofocus and an imaging and name them AF and LR for example. Try to use the same light-path for both jobs. For example use 433 and 561 laser to image GFP and RFP and 633 to measure the glass surface reflection.
+
+| Protein job | Reflection job|
+:---: | :---:
+<img src="./images/acquisition_imagingSettings.PNG" width = "400px"> | <img src="./images/autofocus_imagingSettings.PNG" width = "400px"> 
+
+For the autofocus choose a XZ line scan with several stacks. In absence of pizo a larger DZ and smaller Z-range needs to be used in order to reach a fast acquisition. 
+
+
+| Autofocus Scan mode | Autofocus Z stack|
+:---: | :---:
+<img src="./images/autofocus_scanMode_line.PNG" width = "400px"> | <img src="./images/autofocus_zStack.PNG" width = "400px"> 
+
+
 
 ### Intensity center of mass based tracking
+This workflow can be used to perform a tracking of bright objects in low resolution and imaging at high resolution of the object of interest. If several bright objects are in the same field of view than the workflow does not work as it only uses the fluorescence center of mass. 
 
+Define two imaging job using the same or similar light-path. Name them LR and HR, respectively. Set a large field of view with few pixels for LR. Add to the default pipeline LR as first task with processing **Center of Mass** and **Track Z**, **Track XY**. Specify the channel to process. Add the HR job as second task. 
 
 ## Using adaptive feedback
 
+With the adaptive feedback microscopy one can perform complex experiments. With the ImageJ/FiJi macro [Automated FCS](https://git.embl.de/politi/adaptive_feedback_mic_fiji) the user can perform 
 
-### Object based tracking in 4D 
+1. Object based tracking in 4D 
 
-### Adaptive feedback rare event detection 
+2. Adaptive feedback rare event detection 
 
-### Adaptive feedback automated FC(C)S of single cells
+3. Adaptive feedback automated FC(C)S of single cells
 
-### Object based tracking in 4D and FC(C)S  
+4. Object based tracking in 4D and FC(C)S  
 
-### Automated fluorescence recovery after photobleaching experiments
+With minor modifications also automated fluorescence recovery after photobleaching experiments
+are possible. 
