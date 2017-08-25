@@ -1,34 +1,3 @@
-<style> 
-p
-{
-    width:800px; 
-    word-wrap:break-word;
-}
-li 
-{
-    width:800px; 
-    word-wrap:break-word;
-}
-
-table {
-   border-collapse: collapse;
-	width:800px;
-}
-th {
-	width: 50%}
-th+th {
-	width: 50%}
-	
-td {
-    padding: 0;
-    width = 50%
-}
-
-
-</style>
-
-
-
 # Microscopy Pipeline Constructor (MyPiC)
 
 MyPiC is a Visual Basic for Application (VBA) macro to be used with Zeiss confocal microscopes running with the ZEN software (version black). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg and replaces the AutofocusScreenMacro.
