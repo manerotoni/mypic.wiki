@@ -8,7 +8,8 @@ The macro allows
 * Fluorescence based tracking using center of mass of fluorescence signal
 * Multi-location time-lapse experiments
 * Flexible combination of several independent Z-stack and channel settings
-* Flexible combination of several fluorescence correlation spectroscopy (FCS) measurements settings
+* Flexible combination of imaging with fluorescence correlation spectroscopy (FCS) experiments
+* Usage of several different FCS settings 
 * [Adaptive Feedback microscopy support of two triggable imaging and FCS workflows](#adaptiveFeedback)
 
 
