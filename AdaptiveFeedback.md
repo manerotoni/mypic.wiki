@@ -2,13 +2,14 @@
 
 
 With the adaptive feedback microscopy capability of MyPiC the user can combine online image analysis and image acquisition to perform:
+
 * Detection of rare events and start a different imaging protocol
 * Automated FCS and imaging experiments
 * Time-lapse FCS measurements
 * Cell tracking
 * Fluorescence recovery after photobleaching (FRAP) experiments
 
-Images are acquired by the microscope and then processed by an image analysis program that is monitoring the arrival of new images to be analyzed. After the image has been analyzed commands are sent to the microscope in order to start a different pipeline or update the XYZ position for tracking an object in space and time. To start a different pipeline upon event detection the settings for the [Trigger1 and/or Trigger2](#trigger) must be defined.
+Images are acquired by the microscope and then processed by an image analysis program that is monitoring the arrival of new images to be analyzed. After the image has been analyzed commands are sent to the microscope in order to start a different pipeline or update the XYZ position for tracking an object in space and time. To start a different pipeline upon event detection the settings for [Trigger1 and/or Trigger2](#trigger) must be defined.
 
 The communication between the image analysis software is through the windows registry, thus any program that can read and write to the windows registry can be used. An example of an application using ImageJ for online image analysis can be found in 
 
