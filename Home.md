@@ -25,7 +25,7 @@ Throughout this manual we will use following definitions
 * **Imaging job**<a name = "imagingjob"></a>: Stores specific settings for imaging. The settings include laser power, Z-stack, pixel-dwell time etc. This are all the settings you can define in the ZEN software.
 * **FCS job**<a name = "fcsjob"></a>:  Stores specific settings to be used for FCS measurements.
 * **Task**<a name = "task"></a>: An imaging or FCS job associated or not with additional processing steps, e.g. tracking in XY.
-* **Pipeline**<a name = "pipeline"></a>: A concatenation of tasks that will be executed one of the other. In MyPiC we have a [Default pipeline](#default) that is executed at every position and 2 pipelines ([Trigger1 and Trigger2](#trigger)) that can be triggered from external programs (i.e. adaptive feedback microscopy).
+* **Pipeline**<a name = "pipeline"></a>: A concatenation of tasks that will be executed one of the other. In MyPiC we have a [Default pipeline](./Home/#default) that is executed at every position and 2 pipelines ([Trigger1 and Trigger2](./Home/#trigger)) that can be triggered from external programs (i.e. adaptive feedback microscopy).
 
 
 ## Installation and start
