@@ -10,7 +10,7 @@ The macro allows
 * Flexible combination of several independent Z-stack and channel settings.
 * Flexible combination of imaging with fluorescence correlation spectroscopy (FCS) experiments.
 * Usage of several different FCS settings.
-* [Adaptive Feedback microscopy support of two triggable imaging and FCS workflows](./AdaptiveFeedback.md)
+* [Adaptive Feedback microscopy support of two triggable imaging and FCS workflows](./AdaptiveFeedback)
 
 **Adaptive feedback microscopy**  combines microscopy acquisition with online image analysis to perform complex experiments without user supervision.
 
