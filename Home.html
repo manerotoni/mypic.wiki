@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Home</title>
+
+
+<style type="text/css">
+body {
+  font-family: Helvetica, arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background-color: white;
+  padding: 30px; }
+
+body > *:first-child {
+  margin-top: 0 !important; }
+body > *:last-child {
+  margin-bottom: 0 !important; }
+
+a {
+  color: #4183C4; }
+a.absent {
+  color: #cc0000; }
+a.anchor {
+  display: block;
+  padding-left: 30px;
+  margin-left: -30px;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 20px 0 10px;
+  padding: 0;
+  font-weight: bold;
+  -webkit-font-smoothing: antialiased;
+  cursor: text;
+  position: relative; }
+
+h1:hover a.anchor, h2:hover a.anchor, h3:hover a.anchor, h4:hover a.anchor, h5:hover a.anchor, h6:hover a.anchor {
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA09pVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoMTMuMCAyMDEyMDMwNS5tLjQxNSAyMDEyLzAzLzA1OjIxOjAwOjAwKSAgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OUM2NjlDQjI4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OUM2NjlDQjM4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo5QzY2OUNCMDg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo5QzY2OUNCMTg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PsQhXeAAAABfSURBVHjaYvz//z8DJYCRUgMYQAbAMBQIAvEqkBQWXI6sHqwHiwG70TTBxGaiWwjCTGgOUgJiF1J8wMRAIUA34B4Q76HUBelAfJYSA0CuMIEaRP8wGIkGMA54bgQIMACAmkXJi0hKJQAAAABJRU5ErkJggg==) no-repeat 10px center;
+  text-decoration: none; }
+
+h1 tt, h1 code {
+  font-size: inherit; }
+
+h2 tt, h2 code {
+  font-size: inherit; }
+
+h3 tt, h3 code {
+  font-size: inherit; }
+
+h4 tt, h4 code {
+  font-size: inherit; }
+
+h5 tt, h5 code {
+  font-size: inherit; }
+
+h6 tt, h6 code {
+  font-size: inherit; }
+
+h1 {
+  font-size: 28px;
+  color: black; }
+
+h2 {
+  font-size: 24px;
+  border-bottom: 1px solid #cccccc;
+  color: black; }
+
+h3 {
+  font-size: 18px; }
+
+h4 {
+  font-size: 16px; }
+
+h5 {
+  font-size: 14px; }
+
+h6 {
+  color: #777777;
+  font-size: 14px; }
+
+p, blockquote, ul, ol, dl, li, table, pre {
+  margin: 15px 0; }
+
+hr {
+  background: transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBNYWNpbnRvc2giIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OENDRjNBN0E2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OENDRjNBN0I2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo4Q0NGM0E3ODY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo4Q0NGM0E3OTY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PqqezsUAAAAfSURBVHjaYmRABcYwBiM2QSA4y4hNEKYDQxAEAAIMAHNGAzhkPOlYAAAAAElFTkSuQmCC) repeat-x 0 0;
+  border: 0 none;
+  color: #cccccc;
+  height: 4px;
+  padding: 0;
+}
+
+body > h2:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+body > h1:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+  body > h1:first-child + h2 {
+    margin-top: 0;
+    padding-top: 0; }
+body > h3:first-child, body > h4:first-child, body > h5:first-child, body > h6:first-child {
+  margin-top: 0;
+  padding-top: 0; }
+
+a:first-child h1, a:first-child h2, a:first-child h3, a:first-child h4, a:first-child h5, a:first-child h6 {
+  margin-top: 0;
+  padding-top: 0; }
+
+h1 p, h2 p, h3 p, h4 p, h5 p, h6 p {
+  margin-top: 0; }
+
+li p.first {
+  display: inline-block; }
+li {
+  margin: 0; }
+ul, ol {
+  padding-left: 30px; }
+
+ul :first-child, ol :first-child {
+  margin-top: 0; }
+
+dl {
+  padding: 0; }
+  dl dt {
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+    padding: 0;
+    margin: 15px 0 5px; }
+    dl dt:first-child {
+      padding: 0; }
+    dl dt > :first-child {
+      margin-top: 0; }
+    dl dt > :last-child {
+      margin-bottom: 0; }
+  dl dd {
+    margin: 0 0 15px;
+    padding: 0 15px; }
+    dl dd > :first-child {
+      margin-top: 0; }
+    dl dd > :last-child {
+      margin-bottom: 0; }
+
+blockquote {
+  border-left: 4px solid #dddddd;
+  padding: 0 15px;
+  color: #777777; }
+  blockquote > :first-child {
+    margin-top: 0; }
+  blockquote > :last-child {
+    margin-bottom: 0; }
+
+table {
+  padding: 0;border-collapse: collapse; }
+  table tr {
+    border-top: 1px solid #cccccc;
+    background-color: white;
+    margin: 0;
+    padding: 0; }
+    table tr:nth-child(2n) {
+      background-color: #f8f8f8; }
+    table tr th {
+      font-weight: bold;
+      border: 1px solid #cccccc;
+      margin: 0;
+      padding: 6px 13px; }
+    table tr td {
+      border: 1px solid #cccccc;
+      margin: 0;
+      padding: 6px 13px; }
+    table tr th :first-child, table tr td :first-child {
+      margin-top: 0; }
+    table tr th :last-child, table tr td :last-child {
+      margin-bottom: 0; }
+
+img {
+  max-width: 100%; }
+
+span.frame {
+  display: block;
+  overflow: hidden; }
+  span.frame > span {
+    border: 1px solid #dddddd;
+    display: block;
+    float: left;
+    overflow: hidden;
+    margin: 13px 0 0;
+    padding: 7px;
+    width: auto; }
+  span.frame span img {
+    display: block;
+    float: left; }
+  span.frame span span {
+    clear: both;
+    color: #333333;
+    display: block;
+    padding: 5px 0 0; }
+span.align-center {
+  display: block;
+  overflow: hidden;
+  clear: both; }
+  span.align-center > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px auto 0;
+    text-align: center; }
+  span.align-center span img {
+    margin: 0 auto;
+    text-align: center; }
+span.align-right {
+  display: block;
+  overflow: hidden;
+  clear: both; }
+  span.align-right > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px 0 0;
+    text-align: right; }
+  span.align-right span img {
+    margin: 0;
+    text-align: right; }
+span.float-left {
+  display: block;
+  margin-right: 13px;
+  overflow: hidden;
+  float: left; }
+  span.float-left span {
+    margin: 13px 0 0; }
+span.float-right {
+  display: block;
+  margin-left: 13px;
+  overflow: hidden;
+  float: right; }
+  span.float-right > span {
+    display: block;
+    overflow: hidden;
+    margin: 13px auto 0;
+    text-align: right; }
+
+code, tt {
+  margin: 0 2px;
+  padding: 0 5px;
+  white-space: nowrap;
+  border: 1px solid #eaeaea;
+  background-color: #f8f8f8;
+  border-radius: 3px; }
+
+pre code {
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  border: none;
+  background: transparent; }
+
+.highlight pre {
+  background-color: #f8f8f8;
+  border: 1px solid #cccccc;
+  font-size: 13px;
+  line-height: 19px;
+  overflow: auto;
+  padding: 6px 10px;
+  border-radius: 3px; }
+
+pre {
+  background-color: #f8f8f8;
+  border: 1px solid #cccccc;
+  font-size: 13px;
+  line-height: 19px;
+  overflow: auto;
+  padding: 6px 10px;
+  border-radius: 3px; }
+  pre code, pre tt {
+    background-color: transparent;
+    border: none; }
+
+sup {
+    font-size: 0.83em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+kbd {
+  display: inline-block;
+  padding: 3px 5px;
+  font-size: 11px;
+  line-height: 10px;
+  color: #555;
+  vertical-align: middle;
+  background-color: #fcfcfc;
+  border: solid 1px #ccc;
+  border-bottom-color: #bbb;
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 #bbb
+}
+
+* {
+	-webkit-print-color-adjust: exact;
+}
+@media screen and (min-width: 914px) {
+    body {
+        width: 854px;
+        margin:0 auto;
+    }
+}
+@media print {
+	table, pre {
+		page-break-inside: avoid;
+	}
+	pre {
+		word-wrap: break-word;
+	}
+}
+</style>
+
+
+</head>
+
+<body>
+
+<h1 id="toc_0">Microscopy Pipeline Constructor (MyPiC)</h1>
+
+<p>MyPiC is a Visual Basic for Application (VBA) macro to be used with Zeiss confocal microscopes running with the ZEN software (version black &gt;= ZEN2010). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg and replaces the AutofocusScreenMacro.</p>
+
+<p>The macro allows  </p>
+
+<ul>
+<li>Autofocus based on reflection and fluorescence multi-location time series.</li>
+<li>Fluorescence based tracking using the center of mass of the fluorescence signal.</li>
+<li>Multi-location time-lapse experiments.</li>
+<li>Flexible combination of several independent Z-stack and channel settings.</li>
+<li>Flexible combination of imaging with fluorescence correlation spectroscopy (FCS) experiments.</li>
+<li>Usage of several different FCS settings.</li>
+<li><a href="#adaptiveFeedback">Adaptive Feedback microscopy support of two triggable imaging and FCS workflows</a></li>
+</ul>
+
+<blockquote>
+<p><strong>Adaptive feedback microscopy</strong>  combines microscopy acquisition with online image analysis to perform complex experiments without user supervision.</p>
+
+<p><strong>Disclaimer:</strong>
+MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012, and LSM880 microscopes with ZEN2.1 and ZEN2.3. We don’t guarantee that it will work on other configurations and we don’t take any responsibility for damage occuring during or after use of MyPiC.</p>
+</blockquote>
+
+<h2 id="toc_1">Definitions</h2>
+
+<p>Throughout this manual we will use following definitions</p>
+
+<ul>
+<li><strong>Imaging job</strong><a name = "imagingjob"></a>: Stores specific settings for imaging. The settings include laser power, Z-stack, pixel-dwell time etc. This are all the settings you can define in the ZEN software.</li>
+<li><strong>FCS job</strong><a name = "fcsjob"></a>:  Stores specific settings to be used for FCS measurements.</li>
+<li><strong>Task</strong><a name = "task"></a>: An imaging or FCS job associated or not with additional processing steps, e.g. tracking in XY.</li>
+<li><strong>Pipeline</strong><a name = "pipeline"></a>: A concatenation of tasks that will be executed one of the other. In MyPiC we have a <a href="#default">Default pipeline</a> that is executed at every position and 2 pipelines (<a href="#trigger">Trigger1 and Trigger2</a>)that can be triggered with external commands .</li>
+<li><strong>current settings</strong>: These are the settings that are loaded into ZEN.</li>
+</ul>
+
+<h2 id="toc_2">Installation and start</h2>
+
+<ul>
+<li>Copy the file <em>MyPiC.lvb</em> (for ZEN2010 use the file <em>MyPiC_ZEN2010.lvb</em>) and the directory  <em>resources</em> to a directory that can be accessed from the computer running ZEN. </li>
+<li><p>In ZEN Open the <em>Macro</em> tab (<em>Alt-F8</em>), click on <em>Edit Macro</em>. </p>
+
+<table>
+<thead>
+<tr>
+<th>Load the macro into ZEN</th>
+<th>Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><img src="./images/loadMacro.PNG" width = "400px"></td>
+<td>1. Load the macro.   Browse to the file <em>MyPiC.lvb</em> <br /> or <em>MyPiC_ZEN2010.lvb</em> for older ZEN versions. <br /> 2. Run the macro. <br /> 3. To insert the macro in your list of macros click on the tab.</td>
+</tr>
+<tr>
+<td><img src="./images/assignMacro.PNG" width = "400px"></td>
+<td>provide a <em>Menu Entry</em>, a text, and select <em>MyPiC.lvb</em> as project.</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+
+<h3 id="toc_3">Trouble shooting the installation</h3>
+
+<p>For any issues please contact one of the developers in the Ellenberg group at EMBL, Heidelberg and provide the version of the software, the full version of your ZEN software (Help-&gt;About), and all the log and err files. If you have a ZEN version higher than 2010  and the macro complains that it does not find <code>Zeiss.Micro.AIM.ApplicationInterface.dll</code>, you may need to register it manually. </p>
+
+<p>You can try this to fix</p>
+
+<p>• Open a console window (cmd.exe)</p>
+
+<p>• Go to the ZEN path: <code>cd ..\..\ZEN</code></p>
+
+<p>• Register the <code>Zeiss.Micro.AIM.ApplicationInterface.dll</code> </p>
+
+<p><code>C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll</code></p>
+
+<p>• When you uninstall ZEN, make sure to un-register </p>
+
+<p><code>C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe/u /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll</code></p>
+
+<h1 id="toc_4"><a name="back"></a> Setting up an experiment with MyPiC</h1>
+
+<p>After MyPiC has started the user proceeds through several steps before starting an experiment: </p>
+
+<ul>
+<li><a href="#jobsetter">Create jobs using JobSetter</a>
+
+<ul>
+<li><a href="#jobsetterimaging">Create imaging jobs with the JobSetter</a></li>
+<li><a href="#jobsetterfcs">Create FCS jobs with the JobSetter</a></li>
+</ul></li>
+<li><a href="#default">Add tasks to the Default Pipeline</a></li>
+<li><a href="#taskopt">Set execution, saving, and processing options of a task</a></li>
+<li><a href="#repetitions">Define repetitions</a></li>
+<li><a href="#positions">Define stage positions for the Default Pipeline</a></li>
+<li><a href="#saving">Define the saving options</a>
+
+<ul>
+<li><a href="#naming">Naming conventions</a></li>
+</ul></li>
+<li><a href="#startstop">Start acquisition, save and reload settings</a></li>
+<li><a href="#adaptivefeedback">Adaptive feedback microscopy/Online image analysis</a></li>
+</ul>
+
+<h2 id="toc_5"><a href="#back"><img src="./images/up.PNG"></a><a name=jobsetter></a> Create jobs in the JobSetter</h2>
+
+<p>The <strong>JobSetter</strong> is started by clicking on the corresponding button (1) <em>JobSetter</em></p>
+
+<div align = "center"><img src="./images/PipCon_upperpart.PNG"> </div>
+
+<p>In the JobSetter window the user can create <a href="#imagingjob">Imaging</a> and <a href="#fcsjob">FCS</a> jobs to be used in one or several <a href="#pipeline">pipelines</a>. The user specifies acquisition settings within ZEN and then upload the settings into the VBA macro as a job.  Imaging jobs can also be created by loading a set of microscopy images (czi or lsm format) previously acquired on the same microscope. </p>
+
+<blockquote>
+<p><strong>Caution</strong> Do not load settings from images acquired on a different microscope. This may not work and impair the functionality of the system.</p>
+</blockquote>
+
+<h3 id="toc_6"><a name=jobsetterimaging></a> Create imaging jobs with the JobSetter</h3>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">JobSetter &gt;  Imaging Jobs</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/jobSetter.PNG" width = "400px"></td>
+<td style="text-align: left">1. Create a new job with the current imaging settings <br /> 2. Load imaging jobs from saved images  <br/> 3. Change name of current job (highlighted job)  <br/> 4. Acquire all or one jobs and save images to disk   <br/> 5. Remove a job from the list  <br/> 6. Update current job with settings from ZEN <br/> 7. Load settings of current job into ZEN <br/> 8. Stop acquisition <br/> 9. Acquire current job <br/> 10. List of available jobs <br/> 11. Short description of current highlighted job <br/> 12. Available tracks for current job</td>
+</tr>
+</tbody>
+</table>
+
+<h4 id="toc_7">Remarks for the imaging settings</h4>
+
+<ul>
+<li><strong>Z-stack</strong>: Use the option <em>Center</em> instead of <em>First\Last</em>, this has proven to be more reliable in the macro. This option is accessed when pressing the <em>Show all</em> option in the Z-stack menu-bar. Recenter the stack before loading into MyPiC.</li>
+<li><strong>Time-lapse</strong>: The macro has its own time-lapse mode. For each time point an image is acquired and saved. However, the user can still load a job that contains Time-series. This can be useful for specific workflows. </li>
+<li><strong>Multi-position</strong>: The macro allows the user to define a multi-position experiment. Multi-position defined within ZEN is allowed, however in this case the position in the macro should be set to single-position. </li>
+<li><strong>Definite Focus</strong>: If the microscope has Zeiss <em>Definite focus</em> this can be be used within the macro. However note that the position of the focus stabilizer will be initiated at the current position stored in the macro.</li>
+<li><strong>Combine several imaging settings</strong>: To minimize the hardware time-overhead it is best to optimize the different imaging settings so that the least hardware parts (e.g. MBS, pinhole) are modified between imaging jobs.</li>
+</ul>
+
+<h3 id="toc_8"><a name=jobsetterfcs></a> Create FCS jobs with the JobSetter</h3>
+
+<p>For FCS jobs the loading is similar as for imaging jobs. However, you can&#39;t load the settings directly from a file into the JobSetter. If using a file, please load the file into ZEN and press <code>Re-use</code>. Several FCS settings can be stored. For this the user must use different names  of the light-path for each FCS job.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">JobSetter &gt; FCS Jobs</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/jobSetter_FCS.PNG" width = "400px"></td>
+<td style="text-align: left">1. Switch tab to load jobs for FCS <br /> 2. Add an FCS job. ZEN prompts the user to save the light-path configuration <br/>3. Change name of FCS job <br/> 4. Remove current FCS job <br/> 5. Update current job with settings from ZEN. ZEN promts user to save the light-path configuration  <br/> 6. Load settings of current job into ZEN <br/> 7. Stop acquisition <br/> 8. Acquire current FCS measurement  <br/> 9. List of available FCS jobs <br/> 10. Short description of current job</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="toc_9"><a href="#back"><img src="./images/up.PNG"></a><a name=default></a> Add tasks to the Default Pipeline</h2>
+
+<p>In a pipeline the user specifies the sequential order of imaging and FCS tasks from jobs previously loaded into the macro using the JobSetter. For an FCS task, FCS positions need to be specified via the adaptive feedback method otherwise the FCS measurement will not be acquired. The <strong>Default pipeline</strong> is the imaging workflow executed at every position and repetition.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Add task to a Default pipeline</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/PipCon_2DefaultPipeline_select.PNG" width = "400px"></td>
+<td style="text-align: left">1. Open select job window (3) <br/> 2. Remove current job in pipeline <br/> 3. Double click on a job to upload it in a pipeline. The GoTo jobs force the switch to a different pipeline</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="toc_10"><a href="#back"><img src="./images/up.PNG"></a><a name=taskopt></a>Set execution, saving, and processing options of a task</h2>
+
+<p>For each imaging and FCS <a href="#task">task</a> several options can be specified. These determine when to execute and save a task. Furthermore,  the user can set a <code>Z-offset</code> with respect to the reference Z-location (see also <a href="#positions">Define stage positions for default pipeline</a>).</p>
+
+<p>For imaging tasks the user can specify further processing steps. For instance, the macro can compute a new XYZ position from the center of mass of the fluorescence image. The current reference position can then be updated with the computed new position (options <strong>TrackXY</strong> and/or <strong>TrackZ</strong> are on). This feature is useful to track bright objects in 3D. More complicated processing steps can be achieved when an external image analysis program is used (see also <a href="#adaptivefeedback">Adaptive feedback microscopy/Online image analysis</a>).</p>
+
+<p><strong>Task options</strong>
+<p align= center> <img src="./images/pipcon_track.PNG" width = "400px"> <p/></p>
+
+<p>** Explanations of the buttons** </p>
+
+<ol>
+<li>Set when task will be acquired. This is  every <em>N</em> repetitions, or at start or end of repetitions </li>
+<li><strong>Save</strong>: Set if task should be saved or not </li>
+<li><strong>Z-Offset</strong> is added/subtracted from the current reference Z-position. This does not change reference Z-position for subsequent tasks </li>
+<li>Execute all tasks in a pipeline once (use to test a pipeline) </li>
+<li>Process Image/Tracking methods 
+
+<ul>
+<li><strong>None</strong>: Do not perform any analysis</li>
+<li><strong>Center of mass (thr)</strong>: Center of mass of upper 10% intensity. Optimal to compute position of glass reflection </li>
+<li><strong>Peak</strong>: XYZ coordinate of maximal intensity</li>
+<li><strong>Center of mass</strong>: Center of mass for the intensity. Optimal to track sparse bright objects</li>
+<li> <strong>Online img. analysis</strong>: Adaptive feedback option. Wait for feedback from an external image analysis program</li>
+</ul></li>
+<li>  <strong>Channel</strong>: channel to be used for precessing (does not apply for Online img. analysis) </li>
+<li>  <strong>Track Z</strong>: Update reference Z position with computed value </li>
+<li>  <strong>Track XY</strong>: Update XY position with computed value</li>
+</ol>
+
+<h2 id="toc_11"><a href="#back"><img src="./images/up.PNG"></a><a name=repetitions></a> Define repetitions</h2>
+
+<p>The user needs to define the time interval and number of repetitions executed at every position. Note that compared to ZEN <code>Time Series</code> mode the hardware time-overhead is higher (~0.5-2 depending on the settings) limiting the minimal time-interval. The advantage of MyPiC is to perform different type of images and optionally to combine the workflow with image analysis at every time-point and position. Each repetition is saved in a seperate file with the suffix <em>TXXXX</em>.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Pipeline repetitions</th>
+<th>Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/pipcon_repetitions.PNG" width = "400px"><img src="./images/interval_delay.PNG" width = "400px"></td>
+<td>1. Delay/interval between images  <br/> 2. Specify if the delay is in seconds or minutes <br/> 3. If checked time interval is between start of an image and the start of the next image (see image inset) <br/> 4. Number of repetitions</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="toc_12"><a href="#back"><img src="./images/up.PNG"></a><a name=positions></a> Define stage positions for the Default Pipeline</h2>
+
+<p>MyPiC allows the user to acquire images using different stage positions. Positions are specified by moving the stage and pressing the <code>Mark</code> (8) button in MyPiC. Positions and subpositions can also be loaded from a file.</p>
+
+<ul>
+<li>Wells/Positions: Specifiy a number of positions where imaging is performed. This could be for example wells in a multi-well sample.</li>
+<li>Subpositions: Subpositions are imaging positions defined with respect to wells/positions. Each Well/position can have one or several subpositions.</li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Default positions</th>
+<th style="text-align: left">Example on how (sub)positions are imaged and named</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/stage_positions.PNG" width = "400px"></td>
+<td style="text-align: left"><img src="./images/grid_subgrid.PNG" width = "200px" ></td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Explanations of the buttons</strong>
+1. <strong>Single</strong>: performs imaging at current stage position<br>
+2. <strong>Multiple</strong>: Imaging at multiple positions specified by the user using <strong>Mark</strong> (8).<br>
+3. <strong>Grid</strong>: Use a regularly spaced grid + subgrid. The first marked position sets the first point of the grid 
+4.  <strong>Multiple + Subgrid</strong>: For each position specified by the user a regular spaced subgrid is used (see 13-14) 
+5.  Load positions saved in a file *<em>.pos</em> 
+6.  Save positions to a file *<em>.pos</em> 
+7.  List of positions 
+8.  Add current stage position to list (7) 
+9.  Move to highlighted position 
+10. Remove highlighted position 
+11. Update highlighted position with current stage position 
+12. Number of rows and columns for grid and distance between grid points
+13. Number of rows and columns for subgrid and distance between grid points
+14. Position of subgrid with respect to main grid position (red circle)
+    * Left: Grid position is first subgrid position. 
+    * Right: Grid position represents the center of the subgrid. 
+15. Order of imaging 
+    * Left: Image all subpositions of a well and then move to next well. 
+    * Right: Image one subposition of a well and then move to next well. 
+16. File name of *<em>.pos</em> file  to be loaded</p>
+
+<h2 id="toc_13"><a href="#back"><img src="./images/up.PNG"></a> <a name=saving></a>Define the saving options</h2>
+
+<p>Images and FCS measurements are saved in a main directory specified by the user. A sub-directory per position/subposition is automatically generated.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Saving directory</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/pipcon_saving.PNG" width = "400px"></td>
+<td style="text-align: left">1. Name of main folder <br/> 2. Browse through folders <br/> 3. Prefix before name ID of file <br/> 4. Format of image file. For <strong><em>AIRY images</em></strong> save as czi only</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>Airy detector</strong> For images acquired with the Airy detector the user must use the czi format.</p>
+</blockquote>
+
+<h3 id="toc_14"><a name=naming></a>File naming convention</h3>
+
+<p>Each time point and each position is saved in a separate file. The file name contains the ID for well, position, and time point. For the default pipeline this reads </p>
+
+<p><code>DE_t_WXXXX_PYYYY_TZZZZ.* or basefilename_DE_t_WXXXX_PYYYY_TZZZZ.*</code></p>
+
+<p>where </p>
+
+<ul>
+<li><em>t</em>: task number</li>
+<li><em>XXXX</em>: 4 digit well identifier</li>
+<li><em>YYYY</em>: 4 digit well identifier</li>
+<li><em>ZZZZ</em>: 4 digit time point identifier</li>
+</ul>
+
+<p>Each well is saved in a separate directory</p>
+
+<p><code>DE_WXXXX_PYYYY</code></p>
+
+<p>If number of subpositions is &gt; 1 then there is a subdirectory per subposition</p>
+
+<div><pre><code class="language-none">DE_WXXXX 
+    DE_WXXXX_PYYYY </code></pre></div>
+
+<h2 id="toc_15"><a href="#back"><img src="./images/up.PNG"></a> <a name=startstop></a> Start acquisition, save and reload settings</h2>
+
+<p>After all the previous steps have been performed, acquisition can be started from the main menu of MyPiC. To reload an experiment without performing every single step the user requires </p>
+
+<ul>
+<li>example-files of each imaging and/or FCS job to be loaded into MyPiC with the <a href="#jobsetter">JobSetter</a>  and the</li>
+<li>file containing the task specifications for each pipeline, <em>PipelineConstructor.ini</em>. </li>
+</ul>
+
+<p>A file <em>PipelineConstructor.ini</em> is automatically generated when the start-button has been pressed.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Start/stop/saving</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/pipcon_startstop.PNG" width = "400px"></td>
+<td style="text-align: left">1. Start acquisition <br/> 2. Start acquisition and send commands to LabView water pump controller (optional) <br/> 3. Stop acquisition <br/> 4. Stop acquistion at the end of current repetition <br/> 5. Pause acquisition <br/> 6. Load pipelines settings from <em>PipelineConstructor.ini</em> file <br/>7. Save pipeline settings to a specific location <br/> 8. Show registry keys definitions for adaptive feedback/online image analysis</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="toc_16"><a href="#back"><img src="./images/up.PNG"></a> <a name="adaptivefeedback"></a> Adaptive feedback microscopy/online image analysis</h1>
+
+<p>With the adaptive feedback microscopy capability of MyPiC the user can combine online image analysis and image acquisition to perform:
+* Detection of rare events and start a different imaging protocol
+* Automated FCS and imaging experiments
+* Time-lapse FCS measurements
+* Cell tracking
+* Fluorescence recovery after photobleaching (FRAP) experiments</p>
+
+<p>Images are acquired by the microscope and then processed by an image analysis program that is monitoring the arrival of new images to be analyzed. After the image has been analyzed commands are sent to the microscope in order to start a different pipeline or update the XYZ position for tracking an object in space and time. To start a different pipeline upon event detection the settings for the <a href="#trigger">Trigger1 and/or Trigger2</a> must be defined.</p>
+
+<p>The communication between the image analysis software is through the windows registry, thus any program that can read and write to the windows registry can be used. An example of an application using ImageJ for online image analysis can be found in </p>
+
+<h2 id="toc_17">Windows registry</h2>
+
+<p>MyPiC communicates with external programs by reading and writing in the Windows Registry </p>
+
+<div><pre><code class="language-none">HKEY_CURRENT_USER\Software\VB and VBA Program Settings\OnlineImageAnalysis\macro</code></pre></div>
+
+<p>This occurs for each imaging job when <strong>Online img. analysis</strong> in the Method of <a href="#taskopt">Processing and Tracking</a> is set. After the acquisition of the corresponding job the key <a href="#codemic"><strong>CodeMic</strong></a> will be set to <code>wait</code>, <a href="#codeoia"><strong>CodeOia</strong></a> to <code>newImage</code> and <a href="#filepath"><strong>filePath</strong></a>  to the name of image to analyze. MyPiC will continuously monitor <strong>CodeMic</strong> until the value changes from <code>wait</code> to one of the other possible values. If <strong>CodeMic</strong> is <code>focus</code>, <code>trigger1</code>, <code>trigger2</code> coordinates from keys <a href="#xyz"><strong>X, Y, Z</strong></a> and <a href="#fcsxyz"><strong>FCSX, FCSY, FCSZ</strong></a> are read. Via the registry the user can also dynamically set bleaching or acquisition <a href="#rois">ROIs</a> for an automated FRAP experiment. The full list of online image analysis keys can be obtained by clicking on the <strong>Show OIA Keys</strong> button of the main Macro window. Here we provide a list of the most important commands.</p>
+
+<div align='center'>
+<img src="./images/windowsRegistryCommands.jpg" width = "600px">
+</div>
+
+<p><a name="codemic"></a></p>
+
+<h4 id="toc_18">Key <strong>CodeMic</strong></h4>
+
+<p>Contains the commands for the microscope </p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>wait</code></td>
+<td>do not progress in imaging</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>the online image analsys pipeline has encountered an error</td>
+</tr>
+<tr>
+<td><code>nothing</code></td>
+<td>Nothing has been found</td>
+</tr>
+<tr>
+<td><code>trigger1</code></td>
+<td>Start <strong>Trigger1</strong> pipeline using values given in <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> registry entries</td>
+</tr>
+<tr>
+<td><code>trigger2</code></td>
+<td>Start <strong>Trigger2</strong> imaging using values given in <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> registry entries</td>
+</tr>
+<tr>
+<td><code>focus</code></td>
+<td>Update XYZ coordinate of current imaging position. This can be used to perform object based tracking</td>
+</tr>
+<tr>
+<td><code>setFcsPos</code></td>
+<td>Read position(s) for FCS measurement from <strong>fcsX</strong>, <strong>fcsY</strong>, <strong>fcsZ</strong>. <br/> Start an FCS experiment if next task in pipeline is a FCS job</td>
+</tr>
+<tr>
+<td><code>setRoi</code></td>
+<td>Read ROIs and update ROIs for subsequent task(s) in pipeline</td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="codeoia"></a></p>
+
+<h4 id="toc_19">Key <strong>CodeOia</strong></h4>
+
+<p>Contains the commands for the image analysis program.</p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>nothing</code></td>
+<td>Nothing to do</td>
+</tr>
+<tr>
+<td><code>newImage</code></td>
+<td>A new image with path <strong>filePath</strong> needs to be analysed</td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="filepath"></a></p>
+
+<h4 id="toc_20">Key <strong>filePath</strong></h4>
+
+<p>Contains the full path of image that needs to be analysed</p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>path/to/image</code></td>
+<td>Path of image to analyse</td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="xyz"></a></p>
+
+<h4 id="toc_21">Keys <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong></h4>
+
+<p>Specifies stage positions. Coordinates with respect to upper left corner of the image (in pixels) and first slice (0,0,0). Several points are separated by <code>;</code></p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>X1;X2;X3;...</code></td>
+<td>X positions with respect to left corner in pixels</td>
+</tr>
+<tr>
+<td><code>Y1;Y2;Y3;...</code></td>
+<td>Y positions with respect to upper corner  in pixels</td>
+</tr>
+<tr>
+<td><code>Z1;Z2;Z3;...</code></td>
+<td>Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used.</td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="fcsxyz"></a></p>
+
+<h4 id="toc_22">Keys <strong>fcsX</strong>, <strong>fcsY</strong>, <strong>fcsZ</strong></h4>
+
+<p>Specifies FCS scanner positions. Coordinates with respect to upper left corner of the image (in pixels) and first slice (0,0,0). Several points are separated by <code>;</code> </p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>X1;X2;X3;...</code></td>
+<td>X positions with respect to left corner in pixels</td>
+</tr>
+<tr>
+<td><code>Y1;Y2;Y3;...</code></td>
+<td>Y positions with respect to upper corner  in pixels</td>
+</tr>
+<tr>
+<td><code>Z1;Z2;Z3;...</code></td>
+<td>Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used</td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="rois"></a></p>
+
+<h4 id="toc_23">Keys <strong>roiAim</strong>, <strong>roiType</strong>, <strong>roiX</strong>, <strong>roiY</strong></h4>
+
+<p>A ROI is defined by 4 different keys. </p>
+
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td><code>roiAim</code></td>
+<td>This can take the values  <code>nothing</code>, <code>bleach</code>, <code>acquisition</code>, <code>acquisitionBleach</code></td>
+</tr>
+<tr>
+<td><code>roiType</code></td>
+<td>This can take the values <code>circle</code>, <code>rectangle</code>, <code>polyline</code>, <code>ellipse</code></td>
+</tr>
+<tr>
+<td><code>roiX</code></td>
+<td>The X coordinates of the ROI (in pixels) separated by a comma.</td>
+</tr>
+<tr>
+<td><code>roiY</code></td>
+<td>The Y coordinates of the ROI (in pixels) separated by a comma.</td>
+</tr>
+</tbody>
+</table>
+
+<p>For a circle specify 2 points: the center of the circle and one point on the circle.
+For a rectangle specify 2 points: the upper left and lower right corners.
+For a polyline specify at least 3 points.
+For an ellipse specify 3 points: the center of the ellipse and a point on axis1 and axis2, respectively.</p>
+
+<h2 id="toc_24"><a name= trigger></a> Trigger1 and Trigger2 pipelines</h2>
+
+<p>The pipelines <strong>Trigger1</strong> or <strong>Trigger2</strong> are executed when the  command <code>trigger1</code> or <code>trigger2</code>, respectively, is received through the windows registry <a href="#codemic"><strong>CodeMic</strong></a>.  A typical workflow is a multi-position low-resolution imaging using the <strong>Default</strong> pipeline. When objects of interest are detected using online image analysis then the <strong>Trigger1/2</strong> pipeline is started with position(s) specified using the registry keys <a href="#xyz"><strong>X, Y, Z</strong></a>. If no stage coordinates are specified imaging is performed at the current stage and focus position of the <strong>Default</strong> pipeline. </p>
+
+<p>Multiple imaging/stage positions can be imaged sequentially without returning to the <strong>Default</strong> pipeline. </p>
+
+<ol>
+<li>Several positions are specified at once in the registry <a href="#xyz"><strong>X, Y, Z</strong></a> from the analysis of a single image from the <strong>Default</strong> pipeline.</li>
+<li>The start of the <strong>Trigger1/2</strong> pipeline is delayed. The pipeline starts when a certain number of stage positions are specified within a time interval. In this interval the <strong>Default</strong> pipeline continues. </li>
+</ol>
+
+<p>When all repetitions of all positions are finished the imaging continues with the  <strong>Default</strong> pipeline. The setup of the pipelines is similar as for the default pipeline. Within a <strong>Trigger1/2</strong> pipeline additional online image analysis steps can be specified. </p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Trigger1/2 pipelines</th>
+<th style="text-align: left">Explanations of the buttons</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/PipCon_trigger1.PNG" width = "400px"></td>
+<td style="text-align: left">1. Set thd order of tasks and Z-offset <br/> 2. Specify whether further process task <br/> 3. Set repetitions  <br/> 4. Starts pipeline after <strong>max. waiting (sec)</strong> interval has elapsed. Interval is  <br/> 5.  Start pipeline when at least <strong>max # Pts</strong> stage positions have been specified.  <br/> 6. If <strong>Keep parent position</strong> is unchecked then the stage position <br/>of the <strong>Default</strong> pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position.</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="toc_25">Example imaging workflows with MyPiC</h1>
+
+<p>Workflows without adaptive feedback do not require any further program.</p>
+
+<h2 id="toc_26">Without adaptive feedback</h2>
+
+<h3 id="toc_27">Glass based reflection autofocus and imaging</h3>
+
+<p>In this workflow at each repetition the microscope acquires a XZ scan and Z-position of the reflection line. Then imaging is performed at a certain offset from this estimated position. 
+In MyPiC set in the Default pipeline as first task AF with processing <strong>Center of Mass (thr)</strong> and <strong>Track Z</strong>. The second task is LR. Specify a Z-offset value to achieve the required distance from the cover glass. </p>
+
+<blockquote>
+<p>For the XZ reflection of glass scan do not use <code>Fast Z line</code>. This mode is not precise enough.</p>
+</blockquote>
+
+<p>Define an autofocus and an imaging and name them AF and LR for example. Try to use the same light-path for both jobs. For example use 433 and 561 laser to image GFP and RFP and 633 to measure the glass surface reflection. For the autofocus choose a XZ line scan with several stacks. In absence of a piezo a larger DZ and smaller Z-range needs to be used in order to attain a fast acquisition.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left">**LR imaging **</th>
+<th style="text-align: left"><strong>AF glass reflection</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src="./images/acquisition_imagingSettings.PNG" width = "300px"></td>
+<td style="text-align: left"><img src="./images/autofocus_imagingSettings.PNG" width = "300px"></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>AF Scan mode</strong></td>
+<td style="text-align: left"><strong>AF Z stack</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><img src="./images/autofocus_scanMode_line.PNG" width = "300px"></td>
+<td style="text-align: left"><img src="./images/autofocus_zStack.PNG" width = "300px"></td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="toc_28">Intensity center of mass based tracking</h3>
+
+<p>This workflow can be used to perform a tracking of bright objects in low resolution and imaging at high resolution of the object of interest. If several bright objects are in the same field of view than the workflow does not work as it only uses the fluorescence center of mass. </p>
+
+<p>Define two imaging job using the same or similar light-path. Name them LR and HR, respectively. Set a large field of view with few pixels for LR. Add to the default pipeline LR as first task with processing <strong>Center of Mass</strong> and <strong>Track Z</strong>, <strong>Track XY</strong>. Specify the channel to process. Add the HR job as second task. </p>
+
+<h2 id="toc_29"><a name= adaptiveFeedback></a>Using adaptive feedback</h2>
+
+<p>With the adaptive feedback microscopy one can perform complex experiments. We provide here an example for high-throughout F(C)CS and imaging using the ImageJ/FiJi macro <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji">Automated FCS</a> </p>
+
+<h3 id="toc_30">Adaptive feedback automated FC(C)S of single cells</h3>
+
+<p>The workflow can be used to obtain F(C)CS data in high-throuhput. The FCS measurements and images are linked so that the data can be used for FCS-Calibrated imaging.
+For an illustration of the parameters of the image analysis program refer to <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji">https://git.embl.de/politi/adaptive<em>feedback</em>mic_fiji.</a>
+For FCS analysis software and FCS calibrated imaging please refer to <a href="https://git.embl.de/politi/FCSAnalyze/">https://git.embl.de/politi/FCSanalyze.</a></p>
+
+<p>Cells express a fluorescent protein (mEGFP) and their DNA has been stained with SiR-DNA (far red dye). Following imaging and FCS jobs are used in MyPiC</p>
+
+<ul>
+<li>AF: XZ scan with reflection mode on. </li>
+<li>LR: Low resolution image to detect cells expressing the protein at the correct level.</li>
+<li>HR: High-resolution image  is used  to automatically place FCS points. The image can also be used be used for FCS-calibration analysis.</li>
+<li>fcsPOI: FCS settings to measure the fluorescent protein. </li>
+</ul>
+
+<p>A two step workflow is used to find cell of interest and start FCS measurements</p>
+
+<ul>
+<li>Default pipeline: 
+
+<ul>
+<li>task1: A XZ scan to find the reflection of the glass</li>
+<li>task2: A low resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 2). At the end of the image MyPiC waits for a command from <strong>Automated FCS</strong> (process <strong>Online image Analysis</strong>).</li>
+</ul></li>
+<li>Trigger 1: 
+
+<ul>
+<li>task1: A XZ scan to find the reflection of the glass</li>
+<li>task2: A high resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 3). At the end of the image MyPiC waits for a command from <strong>Automated FCS</strong> (process <strong>Online image Analysis</strong>).</li>
+<li>task3: FCS measurements</li>
+</ul></li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left"><strong>JobSetter Imaging</strong></th>
+<th style="text-align: left"><strong>JobSetter FCS</strong></th>
+<th style="text-align: left"><strong>Default pipeline task 1</strong></th>
+<th style="text-align: left"><strong>Default pipeline task 2</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src = './images/fcscalibrated/jobsetter1.png' width = "200px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/jobsetter2.png' width = "200px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/default1.png' width = "200px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/default2.png' width = "200px" ></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Trigger1 pipeline task1</strong></td>
+<td style="text-align: left"><strong>Trigger1 pipeline task2</strong></td>
+<td style="text-align: left"><strong>Trigger1 pipeline task3</strong></td>
+<td style="text-align: left"></td>
+</tr>
+<tr>
+<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_1.png' width = "200px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_2.png' width = "200px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_3.png' width = "200px" ></td>
+<td style="text-align: left"></td>
+</tr>
+</tbody>
+</table>
+
+<p>The FiJi plugin  <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji"><strong>Automated FCS</strong></a> is used analyze the image Default pipeline task2 and Trigger1 pipeline task 2. Following parameters are used</p>
+
+<div align = "center" > <img src = './images/fcscalibrated/automatedfcs2.png' width = "400px" ></div> 
+
+<p>The <strong>Automated FCS</strong> plugins performs:</p>
+
+<ul>
+<li><p>Job1: Cell detection using DNA channel. Cells where the fluorescent protein is within a certain range are selected. The coordinates of cells that fulfill all criteria are passed to MyPiC to start the Trigger1 pipeline.</p></li>
+<li><p>Job2: detects cells using the DNA stain. Chooses the cell closest to the center where the fluorescent protein is within a certain range. Determines the coordinates of the FCS measurements and pass their values to MyPiC. In task 3 of Trigger1 MyPiC will start FCS measurements at these positions.</p></li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left"><strong>JOB1: Output generated for every processed image</strong></th>
+<th style="text-align: left"><strong>JOB1: Output generated when objects of interest are found</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td style="text-align: left"><img src = './images/fcscalibrated/example_output.png' width = "400px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/example_output2.png' width = "400px" ></td>
+</tr>
+<tr>
+<td style="text-align: left">Segmentation of the DNA channel (red) returned 17 ROIs. <br/>Only for ROI 10 and 13 is the intensity of the fluorescent protein (green) within the specified range.</td>
+<td style="text-align: left">Outlines for the two cells picked are shown in green.<br/> The coordinates are passed to MyPiC to execute the Trigger1 pipeline for each position.</td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>JOB2: Output generated for every processed image</strong></td>
+<td style="text-align: left"><strong>JOB2: Output generated when objects of interest are found</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><img src = './images/fcscalibrated/example_output3.png' width = "400px" ></td>
+<td style="text-align: left"><img src = './images/fcscalibrated/example_output4.png' width = "400px" ></td>
+</tr>
+<tr>
+<td style="text-align: left">Segmenation of the DNA channel (red) returned 2 ROIs. <br/> For ROI 1 and 2 the intensity of the fluorescent protein (green) is within the specified range.</td>
+<td style="text-align: left">Cell closest to center of image is picked (green outline).  <br/>The red outline shows a cell that has not been picked because too far from the center of the image.  <br/> Coordinates for the two FCS points are passed to MyPiC.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+</body>
+
+</html>
