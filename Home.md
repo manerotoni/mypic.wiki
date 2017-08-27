@@ -47,21 +47,21 @@ Throughout this manual we will use following definitions
 
 After MyPiC has started the user proceeds through several steps before starting an experiment: 
 
-1. [Create jobs using JobSetter](#jobsetter)
+* [Create jobs using JobSetter](#jobsetter)
 	* [Create imaging jobs with the JobSetter](#jobsetterimaging)
 	* [Create FCS jobs with the JobSetter](#jobsetterfcs)
-2. [Add tasks to the Default Pipeline](#default)
-3. [Set execution, saving, and processing options of a task](#taskopt)
-4. [Define repetitions](#repetitions)
-5. [Define stage positions for the Default Pipeline](#positions)
-6. [Define the saving options](#saving)
+* [Add tasks to the Default Pipeline](#default)
+* [Set execution, saving, and processing options of a task](#taskopt)
+* [Define repetitions](#repetitions)
+* [Define stage positions for the Default Pipeline](#positions)
+* [Define the saving options](#saving)
 	* [Naming conventions](#naming)
-7. [Start acquisition, save and reload settings](#startstop)
-8. [Adaptive feedback microscopy/Online image analysis](#adaptivefeedback)
+* [Start acquisition, save and reload settings](#startstop)
+* [Adaptive feedback microscopy/Online image analysis](#adaptivefeedback)
 
 
 
-##  [<img src="./images/up.PNG">](#back)<a name=jobsetter></a> Create jobs in the JobSetter
+## [<img src="./images/up.PNG">](#back)<a name=jobsetter></a> Create jobs in the JobSetter
 
 The **JobSetter** is started by clicking on the corresponding button (1) *JobSetter*
 
@@ -231,7 +231,7 @@ With the adaptive feedback microscopy capability of MyPiC the user can combine o
 
 Images are acquired by the microscope and then processed by an image analysis program that is monitoring the arrival of new images to be analysed. After the image has been analysed commands are sent to the microscope in order to start a different pipeline or update the XYZ position for tracking an object in space and time. To start a different pipeline upon event detection the settings for the [Trigger1 and/or Trigger2](#trigger) must be defined.
 
-The communication is through the windows registry, thus any program that can read and write to the windows registry can be used.
+The communication between the image analysis software is through the windows registry, thus any program that can read and write to the windows registry can be used. An example of an application using ImageJ for online image analysis can be found in 
 
 
 ## Windows registry
@@ -349,20 +349,20 @@ Workflows without adaptive feedback do not require any further program.
 In this workflow at each repetition the microscope acquires a XZ scan and Z-position of the reflection line. Then imaging is performed at a certain offset from this estimated position. 
 In MyPiC set in the Default pipeline as first task AF with processing **Center of Mass (thr)** and **Track Z**. The second task is LR. Specify a Z-offset value to achieve the required distance from the cover glass. 
 
-> For the XZ glass-reflection scane do not use `Fast Z line`. This mode is not precise enough. 
+> For the XZ reflection of glass scan do not use `Fast Z line`. This mode is not precise enough.
 
-Define an autofocus and an imaging and name them AF and LR for example. Try to use the same light-path for both jobs. For example use 433 and 561 laser to image GFP and RFP and 633 to measure the glass surface reflection.
+Define an autofocus and an imaging and name them AF and LR for example. Try to use the same light-path for both jobs. For example use 433 and 561 laser to image GFP and RFP and 633 to measure the glass surface reflection. For the autofocus choose a XZ line scan with several stacks. In absence of a piezo a larger DZ and smaller Z-range needs to be used in order to attain a fast acquisition.
 
-| Protein job | Reflection job|
-:---: | :---:
-<img src="./images/acquisition_imagingSettings.PNG" width = "400px"> | <img src="./images/autofocus_imagingSettings.PNG" width = "400px"> 
+**LR imaging ** | **AF glass reflection**
+:--- | :---
+<img src="./images/acquisition_imagingSettings.PNG" width = "300px"> | <img src="./images/autofocus_imagingSettings.PNG" width = "300px"> 
+**AF Scan mode** | **AF Z stack**
+<img src="./images/autofocus_scanMode_line.PNG" width = "300px"> | <img src="./images/autofocus_zStack.PNG" width = "300px"> 
 
-For the autofocus choose a XZ line scan with several stacks. In absence of pizo a larger DZ and smaller Z-range needs to be used in order to reach a fast acquisition. 
 
 
-| Autofocus Scan mode | Autofocus Z stack|
-:---: | :---:
-<img src="./images/autofocus_scanMode_line.PNG" width = "400px"> | <img src="./images/autofocus_zStack.PNG" width = "400px"> 
+
+
 
 
 
@@ -377,11 +377,64 @@ With the adaptive feedback microscopy one can perform complex experiments. With 
 
 1. Object based tracking in 4D 
 
-2. Adaptive feedback rare event detection 
+2. Automated detection of rare event detection 
 
-3. Adaptive feedback automated FC(C)S of single cells
+3. Automated FC(C)S of single cells
 
 4. Object based tracking in 4D and FC(C)S  
 
-With minor modifications also automated fluorescence recovery after photobleaching experiments
-are possible. 
+
+A small modification of the analysis pipeline also allows for automated fluorescence recovery after photobleaching experiments.
+
+### Adaptive feedback automated FC(C)S of single cells
+The workflow can be used to obtain F(C)CS data in high-throuhput. The FCS measurements and images are linked so that the data can be used for FCS-Calibrated imaging.
+For an illustration of the parameters of the image analysis program refer to [https://git.embl.de/politi/adaptive_feedback_mic_fiji.](https://git.embl.de/politi/adaptive_feedback_mic_fiji)
+For FCS analysis software and FCS calibrated imaging please refer to [https://git.embl.de/politi/FCSanalyze.](https://git.embl.de/politi/FCSAnalyze/)
+
+
+
+
+Cells express a fluorescent protein (mEGFP) and their DNA has been stained with SiR-DNA (far red dye). Following imaging and FCS jobs are used in MyPiC
+
+* AF: XZ scan with reflection mode on. 
+* LR: Low resolution image to detect cells expressing the protein at the correct level.
+* HR: High-resolution image  is used  to automatically place FCS points. The image can also be used be used for FCS-calibration analysis.
+* fcsPOI: FCS settings to measure the fluorescent protein. 
+
+A two step workflow is used to find cell of interest and start FCS measurements
+
+* Default pipeline: 
+	* task1: A XZ scan to find the reflection of the glass
+	* task2: A low resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 2). At the end of the image MyPiC waits for a command from **Automated FCS** (process **Online image Analysis**).
+* Trigger 1: 
+	* task1: A XZ scan to find the reflection of the glass
+	* task2: A high resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 3). At the end of the image MyPiC waits for a command from **Automated FCS** (process **Online image Analysis**).
+	* task3: FCS measurements
+
+
+**JobSetter Imaging** | **JobSetter FCS**| **Default pipeline task 1** | **Default pipeline task 2**
+:--- | :---
+<img src = './images/fcscalibrated/jobsetter1.png' width = "200px" > | <img src = './images/fcscalibrated/jobsetter2.png' width = "200px" >  | <img src = './images/fcscalibrated/default1.png' width = "200px" > | <img src = './images/fcscalibrated/default2.png' width = "200px" > 
+**Trigger1 pipeline task1** | **Trigger1 pipeline task2** | **Trigger1 pipeline task3**
+<img src = './images/fcscalibrated/trigger1_1.png' width = "200px" >|<img src = './images/fcscalibrated/trigger1_2.png' width = "200px" > | <img src = './images/fcscalibrated/trigger1_3.png' width = "200px" > 
+
+
+
+The FiJi plugin  [**Automated FCS**](https://git.embl.de/politi/adaptive_feedback_mic_fiji) is used analyze the image Default pipeline task2 and Trigger1 pipeline task 2. Following parameters are used
+
+<div align = "center" > <img src = './images/fcscalibrated/automatedfcs2.png' width = "400px" ></div> 
+
+
+The **Automated FCS** plugins performs:
+
+* Job1: Cell detection using DNA channel. Cells where the fluorescent protein is within a certain range are selected. The coordinates of cells that fulfill all criteria are passed to MyPiC to start the Trigger1 pipeline.
+
+* Job2: detects cells using the DNA stain. Chooses the cell closest to the center where the fluorescent protein is within a certain range. Determines the coordinates of the FCS measurements and pass their values to MyPiC. In task 3 of Trigger1 MyPiC will start FCS measurements at these positions.
+
+**JOB1: Output generated for every processed image** | **JOB1: Output generated when objects of interest are found**
+:--- | :---
+<img src = './images/fcscalibrated/example_output.png' width = "400px" > | <img src = './images/fcscalibrated/example_output2.png' width = "400px" > 
+Segmentation of the DNA channel (red) returned 17 ROIs. <br/>Only for ROI 10 and 13 is the intensity of the fluorescent protein (green) within the specified range. | Outlines for the two cells picked are shown in green.<br/> The coordinates are passed to MyPiC to execute the Trigger1 pipeline for each position.
+**JOB2: Output generated for every processed image**| **JOB2: Output generated when objects of interest are found**
+<img src = './images/fcscalibrated/example_output3.png' width = "400px" > | <img src = './images/fcscalibrated/example_output4.png' width = "400px" > 
+Segmenation of the DNA channel (red) returned 2 ROIs. <br/> For ROI 1 and 2 the intensity of the fluorescent protein (green) is within the specified range. | Cell closest to center of image is picked (green outline).  <br/>The red outline shows a cell that has not been picked because too far from the center of the image.  <br/> Coordinates for the two FCS points are passed to MyPiC.
