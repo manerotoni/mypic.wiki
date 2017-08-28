@@ -330,44 +330,43 @@ kbd {
 
 <h1 id="toc_0">Microscopy Pipeline Constructor (MyPiC)</h1>
 
-<p>MyPiC is a Visual Basic for Application (VBA) macro to be used with Zeiss confocal microscopes running with the ZEN software (version black &gt;= ZEN2010). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg and replaces the AutofocusScreenMacro.</p>
+<p>MyPiC is a Visual Basic for Application (VBA) macro for  Zeiss confocal microscopes running with the ZEN software (version black &gt;= ZEN2010). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg, and replaces the AutofocusScreenMacro.</p>
 
 <p>The macro allows  </p>
 
 <ul>
-<li>Autofocus based on reflection and fluorescence multi-location time series.</li>
-<li>Fluorescence based tracking using the center of mass of the fluorescence signal.</li>
-<li>Multi-location time-lapse experiments.</li>
-<li>Flexible combination of several independent Z-stack and channel settings.</li>
-<li>Flexible combination of imaging with fluorescence correlation spectroscopy (FCS) experiments.</li>
-<li>Usage of several different FCS settings.</li>
-<li><a href="#adaptiveFeedback">Adaptive Feedback microscopy support of two triggable imaging and FCS workflows</a></li>
+<li>Autofocus based on reflection and fluorescence multi-location time series</li>
+<li>Fluorescence based tracking using the center of mass of the fluorescence signal</li>
+<li>Multi-location time-lapse experiments</li>
+<li>Flexible combination of several independent Z-stack and channel settings</li>
+<li>Flexible combination of imaging with fluorescence correlation spectroscopy (FCS) experiments</li>
+<li>Usage of several different FCS settings</li>
+<li><a href="./AdaptiveFeedback">Adaptive Feedback microscopy support of two triggerable imaging and FCS workflows</a></li>
 </ul>
 
-<blockquote>
 <p><strong>Adaptive feedback microscopy</strong>  combines microscopy acquisition with online image analysis to perform complex experiments without user supervision.</p>
 
+<blockquote>
 <p><strong>Disclaimer:</strong>
-MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012, and LSM880 microscopes with ZEN2.1 and ZEN2.3. We don’t guarantee that it will work on other configurations and we don’t take any responsibility for damage occuring during or after use of MyPiC.</p>
+MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012, and LSM880 microscopes with ZEN2.1 and ZEN2.3. We don’t guarantee that it will work on other configurations and we don’t take any responsibility for damage occuring during or after the use of MyPiC.</p>
 </blockquote>
 
 <h2 id="toc_1">Definitions</h2>
 
-<p>Throughout this manual we will use following definitions</p>
+<p>Throughout this manual we will use the following definitions:</p>
 
 <ul>
-<li><strong>Imaging job</strong><a name = "imagingjob"></a>: Stores specific settings for imaging. The settings include laser power, Z-stack, pixel-dwell time etc. This are all the settings you can define in the ZEN software.</li>
-<li><strong>FCS job</strong><a name = "fcsjob"></a>:  Stores specific settings to be used for FCS measurements.</li>
-<li><strong>Task</strong><a name = "task"></a>: An imaging or FCS job associated or not with additional processing steps, e.g. tracking in XY.</li>
-<li><strong>Pipeline</strong><a name = "pipeline"></a>: A concatenation of tasks that will be executed one of the other. In MyPiC we have a <a href="#default">Default pipeline</a> that is executed at every position and 2 pipelines (<a href="#trigger">Trigger1 and Trigger2</a>)that can be triggered with external commands .</li>
-<li><strong>current settings</strong>: These are the settings that are loaded into ZEN.</li>
+<li><strong>Imaging job</strong><a name = "imagingjob"></a>: Stores specific settings for imaging. The settings include laser power, Z-stack, pixel dwell time, etc. These are all the settings that can be defined in the ZEN software</li>
+<li><strong>FCS job</strong><a name = "fcsjob"></a>:  Stores specific settings used for FCS measurements</li>
+<li><strong>Task</strong><a name = "task"></a>: An imaging or FCS job which can be associated with additional processing steps, e.g. tracking in XY</li>
+<li><strong>Pipeline</strong><a name = "pipeline"></a>: A concatenation of tasks that will be executed one after the other. In MyPiC we have a <a href="./Home/#default">Default pipeline</a> that is executed at every position and two pipelines (<a href="./Home/#trigger">Trigger1 and Trigger2</a>) that can be triggered from external programs (i.e. adaptive feedback microscopy)</li>
 </ul>
 
 <h2 id="toc_2">Installation and start</h2>
 
 <ul>
-<li>Copy the file <em>MyPiC.lvb</em> (for ZEN2010 use the file <em>MyPiC_ZEN2010.lvb</em>) and the directory  <em>resources</em> to a directory that can be accessed from the computer running ZEN. </li>
-<li><p>In ZEN Open the <em>Macro</em> tab (<em>Alt-F8</em>), click on <em>Edit Macro</em>. </p>
+<li>Copy the file <em>MyPiC.lvb</em> (for ZEN2010 use the file <em>MyPiC_ZEN2010.lvb</em>) and the directory  <em>resources</em> to a directory that can be accessed from the computer running ZEN</li>
+<li><p>In ZEN Open the <em>Macro</em> tab (<em>Alt-F8</em>), and click on <em>Edit Macro</em></p>
 
 <table>
 <thead>
@@ -380,21 +379,21 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td><img src="./images/loadMacro.PNG" width = "400px"></td>
-<td>1. Load the macro.   Browse to the file <em>MyPiC.lvb</em> <br /> or <em>MyPiC_ZEN2010.lvb</em> for older ZEN versions. <br /> 2. Run the macro. <br /> 3. To insert the macro in your list of macros click on the tab.</td>
+<td>1. Load the macro.   Browse to the file <em>MyPiC.lvb</em> <br /> or <em>MyPiC_ZEN2010.lvb</em> for older ZEN versions <br /> 2. Run the macro <br /> 3. To insert the macro in your list of macros click on the tab</td>
 </tr>
 <tr>
 <td><img src="./images/assignMacro.PNG" width = "400px"></td>
-<td>provide a <em>Menu Entry</em>, a text, and select <em>MyPiC.lvb</em> as project.</td>
+<td>Provide a <em>Menu Entry</em>, a text, and select <em>MyPiC.lvb</em> as project</td>
 </tr>
 </tbody>
 </table></li>
 </ul>
 
-<h3 id="toc_3">Trouble shooting the installation</h3>
+<h3 id="toc_3">Troubleshooting the installation</h3>
 
-<p>For any issues please contact one of the developers in the Ellenberg group at EMBL, Heidelberg and provide the version of the software, the full version of your ZEN software (Help-&gt;About), and all the log and err files. If you have a ZEN version higher than 2010  and the macro complains that it does not find <code>Zeiss.Micro.AIM.ApplicationInterface.dll</code>, you may need to register it manually. </p>
+<p>For any issues please contact one of the developers in the Ellenberg group at EMBL, Heidelberg, and provide the version of the software, the full version of your ZEN software (Help-&gt;About), and all the <em>log</em> and <em>err</em> files. If you have a ZEN version higher than 2010  and the macro complains that it does not find <code>Zeiss.Micro.AIM.ApplicationInterface.dll</code>, you may need to register it manually.</p>
 
-<p>You can try this to fix</p>
+<p>You can try this fix</p>
 
 <p>• Open a console window (cmd.exe)</p>
 
@@ -402,15 +401,15 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 
 <p>• Register the <code>Zeiss.Micro.AIM.ApplicationInterface.dll</code> </p>
 
-<p><code>C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll</code></p>
+<div><pre><code class="language-none">C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll </code></pre></div>
 
-<p>• When you uninstall ZEN, make sure to un-register </p>
+<p>• When you uninstall ZEN make sure to un-register using</p>
 
-<p><code>C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe/u /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll</code></p>
+<div><pre><code class="language-none"> C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe/u /tlb /codebase Zeiss.Micro.AIM.ApplicationInterface.dll</code></pre></div>
 
 <h1 id="toc_4"><a name="back"></a> Setting up an experiment with MyPiC</h1>
 
-<p>After MyPiC has started the user proceeds through several steps before starting an experiment: </p>
+<p>After MyPiC has started, the user proceeds through several steps before starting an experiment. When an experiment is repeated all settings can be reloaded from example images and configuration files (see <a href="#startstop">Start acquisition, save and reload settings</a>). </p>
 
 <ul>
 <li><a href="#jobsetter">Create jobs using JobSetter</a>
@@ -426,10 +425,26 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <li><a href="#saving">Define the saving options</a>
 
 <ul>
-<li><a href="#naming">Naming conventions</a></li>
+<li><a href="#naming">File naming conventions</a></li>
 </ul></li>
 <li><a href="#startstop">Start acquisition, save and reload settings</a></li>
-<li><a href="#adaptivefeedback">Adaptive feedback microscopy/Online image analysis</a></li>
+</ul>
+
+<p>An example workflow using glass reflection autofocus or fluorescence based autofocus is given here</p>
+
+<ul>
+<li><a href="#simpleexample">Simple workflows with MyPiC</a> 
+
+<ul>
+<li>Glass based reflection and imaging</li>
+<li>Fluorescence intensity center of mass based tracking</li>
+</ul></li>
+</ul>
+
+<p>The interaction with the adaptive feedback microscopy is exaplaied in</p>
+
+<ul>
+<li><a href="./Adaptivefeedback">Adaptive feedback microscopy/Online image analysis</a></li>
 </ul>
 
 <h2 id="toc_5"><a href="#back"><img src="./images/up.PNG"></a><a name=jobsetter></a> Create jobs in the JobSetter</h2>
@@ -438,7 +453,7 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 
 <div align = "center"><img src="./images/PipCon_upperpart.PNG"> </div>
 
-<p>In the JobSetter window the user can create <a href="#imagingjob">Imaging</a> and <a href="#fcsjob">FCS</a> jobs to be used in one or several <a href="#pipeline">pipelines</a>. The user specifies acquisition settings within ZEN and then upload the settings into the VBA macro as a job.  Imaging jobs can also be created by loading a set of microscopy images (czi or lsm format) previously acquired on the same microscope. </p>
+<p>In the JobSetter window the user can create <a href="#imagingjob">Imaging</a> and <a href="#fcsjob">FCS</a> jobs to be used in one or several <a href="#pipeline">pipelines</a>. The user specifies acquisition settings within ZEN and then uploads the settings into the VBA macro as a job.  Imaging jobs can also be created by loading a set of microscopy images (czi or lsm format) previously acquired on the same microscope.</p>
 
 <blockquote>
 <p><strong>Caution</strong> Do not load settings from images acquired on a different microscope. This may not work and impair the functionality of the system.</p>
@@ -457,7 +472,7 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td style="text-align: left"><img src="./images/jobSetter.PNG" width = "400px"></td>
-<td style="text-align: left">1. Create a new job with the current imaging settings <br /> 2. Load imaging jobs from saved images  <br/> 3. Change name of current job (highlighted job)  <br/> 4. Acquire all or one jobs and save images to disk   <br/> 5. Remove a job from the list  <br/> 6. Update current job with settings from ZEN <br/> 7. Load settings of current job into ZEN <br/> 8. Stop acquisition <br/> 9. Acquire current job <br/> 10. List of available jobs <br/> 11. Short description of current highlighted job <br/> 12. Available tracks for current job</td>
+<td style="text-align: left">1. Create a new job with the current imaging settings <br /> 2. Load imaging jobs from saved images  <br/> 3. Change name of current job (highlighted job)  <br/> 4. Acquire one or all jobs and save images to disk  <br/> 5. Remove a job from the list <br/> 6. Update current job with settings from ZEN <br/> 7. Load settings of current job into ZEN <br/> 8. Stop acquisition <br/> 9. Acquire current job <br/> 10. List of available jobs <br/> 11. Short description of current highlighted job <br/> 12. Available tracks for current job</td>
 </tr>
 </tbody>
 </table>
@@ -465,16 +480,16 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <h4 id="toc_7">Remarks for the imaging settings</h4>
 
 <ul>
-<li><strong>Z-stack</strong>: Use the option <em>Center</em> instead of <em>First\Last</em>, this has proven to be more reliable in the macro. This option is accessed when pressing the <em>Show all</em> option in the Z-stack menu-bar. Recenter the stack before loading into MyPiC.</li>
-<li><strong>Time-lapse</strong>: The macro has its own time-lapse mode. For each time point an image is acquired and saved. However, the user can still load a job that contains Time-series. This can be useful for specific workflows. </li>
-<li><strong>Multi-position</strong>: The macro allows the user to define a multi-position experiment. Multi-position defined within ZEN is allowed, however in this case the position in the macro should be set to single-position. </li>
-<li><strong>Definite Focus</strong>: If the microscope has Zeiss <em>Definite focus</em> this can be be used within the macro. However note that the position of the focus stabilizer will be initiated at the current position stored in the macro.</li>
-<li><strong>Combine several imaging settings</strong>: To minimize the hardware time-overhead it is best to optimize the different imaging settings so that the least hardware parts (e.g. MBS, pinhole) are modified between imaging jobs.</li>
+<li><strong>Z-stack</strong>: Use the option <em>Center</em> instead of <em>First\Last</em>. This has proven to be more reliable in the macro. This option is accessed when pressing the <em>Show all</em> option in the Z-stack menu bar. Recenter the stack before loading into MyPiC</li>
+<li><strong>Time-lapse</strong>: The macro has its own time-lapse mode. For each time point an image is acquired and saved. However, the user can still load a job that contains time series. This can be useful for specific workflows</li>
+<li><strong>Multi-position</strong>: The macro allows the user to define a multi-position experiment. Multi-position defined within ZEN is allowed. However, in this case the position in the macro should be set to single position</li>
+<li><strong>Definite Focus</strong>: If the microscope has Zeiss <em>Definite focus</em> this can be used within the macro. However note that the position of the focus stabilizer will be initiated at the current position stored in the macro</li>
+<li><strong>Combine several imaging settings</strong>: To minimize the hardware time overhead it is best to optimize the different imaging settings so that the least hardware parts (e.g. MBS, pinhole) are modified between imaging jobs</li>
 </ul>
 
 <h3 id="toc_8"><a name=jobsetterfcs></a> Create FCS jobs with the JobSetter</h3>
 
-<p>For FCS jobs the loading is similar as for imaging jobs. However, you can&#39;t load the settings directly from a file into the JobSetter. If using a file, please load the file into ZEN and press <code>Re-use</code>. Several FCS settings can be stored. For this the user must use different names  of the light-path for each FCS job.</p>
+<p>For FCS jobs the loading is similar as for imaging jobs. However, you can&#39;t load the settings directly from a file into the JobSetter. If using a file, please load the file into ZEN and press <code>Re-use</code>. Several different FCS settings can be stored. For this the user must use different names  of the light-path for each FCS job.</p>
 
 <table>
 <thead>
@@ -487,14 +502,14 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td style="text-align: left"><img src="./images/jobSetter_FCS.PNG" width = "400px"></td>
-<td style="text-align: left">1. Switch tab to load jobs for FCS <br /> 2. Add an FCS job. ZEN prompts the user to save the light-path configuration <br/>3. Change name of FCS job <br/> 4. Remove current FCS job <br/> 5. Update current job with settings from ZEN. ZEN promts user to save the light-path configuration  <br/> 6. Load settings of current job into ZEN <br/> 7. Stop acquisition <br/> 8. Acquire current FCS measurement  <br/> 9. List of available FCS jobs <br/> 10. Short description of current job</td>
+<td style="text-align: left">1. Switch tab to load jobs for FCS <br /> 2. Add an FCS job. ZEN prompts the user to save the light path configuration <br/>3. Change name of FCS job. <br/> 4. Remove current FCS job <br/> 5. Update current job with settings from ZEN. ZEN promts the user to save the light path configuration  <br/> 6. Load settings of current job into ZEN <br/> 7. Stop acquisition. <br/> 8. Acquire current FCS measurement <br/> 9. List of available FCS jobs <br/> 10. Short description of current job</td>
 </tr>
 </tbody>
 </table>
 
 <h2 id="toc_9"><a href="#back"><img src="./images/up.PNG"></a><a name=default></a> Add tasks to the Default Pipeline</h2>
 
-<p>In a pipeline the user specifies the sequential order of imaging and FCS tasks from jobs previously loaded into the macro using the JobSetter. For an FCS task, FCS positions need to be specified via the adaptive feedback method otherwise the FCS measurement will not be acquired. The <strong>Default pipeline</strong> is the imaging workflow executed at every position and repetition.</p>
+<p>In a pipeline the user specifies the sequential order of imaging and FCS tasks from jobs previously loaded into the macro using the JobSetter. For a FCS task, FCS positions need to be specified via the adaptive feedback method otherwise the FCS measurement will not be acquired. The <strong>Default pipeline</strong> is the imaging workflow executed at every position and repetition.</p>
 
 <table>
 <thead>
@@ -507,7 +522,7 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td style="text-align: left"><img src="./images/PipCon_2DefaultPipeline_select.PNG" width = "400px"></td>
-<td style="text-align: left">1. Open select job window (3) <br/> 2. Remove current job in pipeline <br/> 3. Double click on a job to upload it in a pipeline. The GoTo jobs force the switch to a different pipeline</td>
+<td style="text-align: left">1. Open  window (3) with job list to select from <br/> 2. Remove current job in pipeline <br/> 3. Double click on a job to upload it in a pipeline. The GoTo jobs force the switch to a different pipeline</td>
 </tr>
 </tbody>
 </table>
@@ -521,30 +536,30 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <p><strong>Task options</strong>
 <p align= center> <img src="./images/pipcon_track.PNG" width = "400px"> <p/></p>
 
-<p>** Explanations of the buttons** </p>
+<p><strong>Explanations of the buttons</strong> </p>
 
 <ol>
-<li>Set when task will be acquired. This is  every <em>N</em> repetitions, or at start or end of repetitions </li>
-<li><strong>Save</strong>: Set if task should be saved or not </li>
-<li><strong>Z-Offset</strong> is added/subtracted from the current reference Z-position. This does not change reference Z-position for subsequent tasks </li>
-<li>Execute all tasks in a pipeline once (use to test a pipeline) </li>
+<li>Set when task will be acquired. This is  every <em>N</em> repetitions or at the start or the end of repetitions.</li>
+<li><strong>Save</strong>: Set if task should be saved.</li>
+<li><strong>Z-Offset</strong>: Offset added/subtracted from the current reference Z position. This does not change the reference Z-position for subsequent tasks.</li>
+<li>Execute all tasks in a pipeline once (used to test a pipeline). </li>
 <li>Process Image/Tracking methods 
 
 <ul>
-<li><strong>None</strong>: Do not perform any analysis</li>
-<li><strong>Center of mass (thr)</strong>: Center of mass of upper 10% intensity. Optimal to compute position of glass reflection </li>
+<li><strong>None</strong>: Do not perform any analysis.</li>
+<li><strong>Center of mass (thr)</strong>: Center of mass of upper 10% intensity. Optimal to compute position of glass reflection .</li>
 <li><strong>Peak</strong>: XYZ coordinate of maximal intensity</li>
 <li><strong>Center of mass</strong>: Center of mass for the intensity. Optimal to track sparse bright objects</li>
 <li> <strong>Online img. analysis</strong>: Adaptive feedback option. Wait for feedback from an external image analysis program</li>
 </ul></li>
-<li>  <strong>Channel</strong>: channel to be used for precessing (does not apply for Online img. analysis) </li>
+<li>  <strong>Channel</strong>: Channel to be used for processing (does not apply for <strong>Online img. analysis</strong>) </li>
 <li>  <strong>Track Z</strong>: Update reference Z position with computed value </li>
 <li>  <strong>Track XY</strong>: Update XY position with computed value</li>
 </ol>
 
 <h2 id="toc_11"><a href="#back"><img src="./images/up.PNG"></a><a name=repetitions></a> Define repetitions</h2>
 
-<p>The user needs to define the time interval and number of repetitions executed at every position. Note that compared to ZEN <code>Time Series</code> mode the hardware time-overhead is higher (~0.5-2 depending on the settings) limiting the minimal time-interval. The advantage of MyPiC is to perform different type of images and optionally to combine the workflow with image analysis at every time-point and position. Each repetition is saved in a seperate file with the suffix <em>TXXXX</em>.</p>
+<p>The user needs to define the time interval and number of repetitions executed at every position. Note that compared to ZEN <code>Time Series</code> mode the hardware time overhead is higher (~0.5-2 sec depending on the settings), limiting the minimal time-interval. The advantage of MyPiC is to perform different types of imaging and optionally to combine the workflow with image analysis at every time-point and position. Each repetition is saved in a seperate file with the suffix <em>TXXXX</em>.</p>
 
 <table>
 <thead>
@@ -557,18 +572,18 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td style="text-align: left"><img src="./images/pipcon_repetitions.PNG" width = "400px"><img src="./images/interval_delay.PNG" width = "400px"></td>
-<td>1. Delay/interval between images  <br/> 2. Specify if the delay is in seconds or minutes <br/> 3. If checked time interval is between start of an image and the start of the next image (see image inset) <br/> 4. Number of repetitions</td>
+<td>1. Delay/interval between images  <br/> 2. Specify if the delay is in seconds or minutes <br/> 3. If checked time, interval is between start of an image and the start of the next image (see image inset) <br/> 4. Number of repetitions</td>
 </tr>
 </tbody>
 </table>
 
 <h2 id="toc_12"><a href="#back"><img src="./images/up.PNG"></a><a name=positions></a> Define stage positions for the Default Pipeline</h2>
 
-<p>MyPiC allows the user to acquire images using different stage positions. Positions are specified by moving the stage and pressing the <code>Mark</code> (8) button in MyPiC. Positions and subpositions can also be loaded from a file.</p>
+<p>MyPiC allows the user to acquire images using different stage positions. Positions are specified by moving the stage and pressing the <strong>Mark</strong> (8) button in MyPiC. Positions and subpositions can also be loaded from a file.</p>
 
 <ul>
-<li>Wells/Positions: Specifiy a number of positions where imaging is performed. This could be for example wells in a multi-well sample.</li>
-<li>Subpositions: Subpositions are imaging positions defined with respect to wells/positions. Each Well/position can have one or several subpositions.</li>
+<li>Wells/Positions: Specify a number of positions where imaging is performed. This could be for example wells in a multi-well sample.</li>
+<li>Subpositions: Subpositions are imaging positions defined with respect to wells/positions. Each well/position can have one or several subpositions.</li>
 </ul>
 
 <table>
@@ -587,27 +602,36 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 </tbody>
 </table>
 
-<p><strong>Explanations of the buttons</strong>
-1. <strong>Single</strong>: performs imaging at current stage position<br>
-2. <strong>Multiple</strong>: Imaging at multiple positions specified by the user using <strong>Mark</strong> (8).<br>
-3. <strong>Grid</strong>: Use a regularly spaced grid + subgrid. The first marked position sets the first point of the grid 
-4.  <strong>Multiple + Subgrid</strong>: For each position specified by the user a regular spaced subgrid is used (see 13-14) 
-5.  Load positions saved in a file *<em>.pos</em> 
-6.  Save positions to a file *<em>.pos</em> 
-7.  List of positions 
-8.  Add current stage position to list (7) 
-9.  Move to highlighted position 
-10. Remove highlighted position 
-11. Update highlighted position with current stage position 
-12. Number of rows and columns for grid and distance between grid points
-13. Number of rows and columns for subgrid and distance between grid points
-14. Position of subgrid with respect to main grid position (red circle)
-    * Left: Grid position is first subgrid position. 
-    * Right: Grid position represents the center of the subgrid. 
-15. Order of imaging 
-    * Left: Image all subpositions of a well and then move to next well. 
-    * Right: Image one subposition of a well and then move to next well. 
-16. File name of *<em>.pos</em> file  to be loaded</p>
+<p><strong>Explanations of the buttons</strong></p>
+
+<ol>
+<li><strong>Single</strong>: performs imaging at current stage position</li>
+<li><strong>Multiple</strong>: Imaging at multiple positions specified by the user using <strong>Mark</strong> (8)</li>
+<li><strong>Grid</strong>: Use a regularly spaced grid + subgrid. The first marked position sets the first point of the grid </li>
+<li> <strong>Multiple + Subgrid</strong>: For each position specified by the user a regularly spaced subgrid is used (see 13-14) </li>
+<li> <strong>Load positions</strong>: Load file with ending *<em>.pos</em> </li>
+<li> Save positions to a file *<em>.pos</em> </li>
+<li> List of positions </li>
+<li> <strong>Mark</strong>: Add current stage position to list (7) </li>
+<li> <strong>Move To</strong> highlighted position </li>
+<li><strong>Remove</strong> highlighted position </li>
+<li><strong>Update</strong> highlighted position with current stage position</li>
+<li>Number of rows and columns for grid and distance between grid points</li>
+<li>Number of rows and columns for subgrid and distance between grid points</li>
+<li>Position of subgrid with respect to main grid position (red circle)
+
+<ul>
+<li>Left: Grid position is the first subgrid position</li>
+<li>Right: Grid position represents the center of the subgrid</li>
+</ul></li>
+<li>Order of imaging
+
+<ul>
+<li>Left: Image all subpositions of a well and then move to the next well</li>
+<li>Right: Image one subposition of a well and then move to the next well</li>
+</ul></li>
+<li>File name of *<em>.pos</em> file  to be loaded</li>
+</ol>
 
 <h2 id="toc_13"><a href="#back"><img src="./images/up.PNG"></a> <a name=saving></a>Define the saving options</h2>
 
@@ -635,7 +659,7 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 
 <h3 id="toc_14"><a name=naming></a>File naming convention</h3>
 
-<p>Each time point and each position is saved in a separate file. The file name contains the ID for well, position, and time point. For the default pipeline this reads </p>
+<p>Each time point and each position is saved in a separate file. The file name contains the ID for well, position, and time point. For the default pipeline this reads</p>
 
 <p><code>DE_t_WXXXX_PYYYY_TZZZZ.* or basefilename_DE_t_WXXXX_PYYYY_TZZZZ.*</code></p>
 
@@ -648,11 +672,11 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <li><em>ZZZZ</em>: 4 digit time point identifier</li>
 </ul>
 
-<p>Each well is saved in a separate directory</p>
+<p>Each well is saved in a separate directory named</p>
 
 <p><code>DE_WXXXX_PYYYY</code></p>
 
-<p>If number of subpositions is &gt; 1 then there is a subdirectory per subposition</p>
+<p>If the number of subpositions is &gt; 1, there is a subdirectory per subposition.</p>
 
 <div><pre><code class="language-none">DE_WXXXX 
     DE_WXXXX_PYYYY </code></pre></div>
@@ -662,11 +686,11 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <p>After all the previous steps have been performed, acquisition can be started from the main menu of MyPiC. To reload an experiment without performing every single step the user requires </p>
 
 <ul>
-<li>example-files of each imaging and/or FCS job to be loaded into MyPiC with the <a href="#jobsetter">JobSetter</a>  and the</li>
-<li>file containing the task specifications for each pipeline, <em>PipelineConstructor.ini</em>. </li>
+<li>example files of each imaging and/or FCS job to be loaded into MyPiC with the <a href="#jobsetter">JobSetter</a>  and the</li>
+<li>file containing the task specifications for each pipeline: <em>PipelineConstructor.ini</em></li>
 </ul>
 
-<p>A file <em>PipelineConstructor.ini</em> is automatically generated when the start-button has been pressed.</p>
+<p>A file <em>PipelineConstructor.ini</em> is automatically generated when the start button has been pressed.</p>
 
 <table>
 <thead>
@@ -679,284 +703,32 @@ MyPiC has been tested on Zeiss LSM 780 microscopes with ZEN 2010, 2011, and 2012
 <tbody>
 <tr>
 <td style="text-align: left"><img src="./images/pipcon_startstop.PNG" width = "400px"></td>
-<td style="text-align: left">1. Start acquisition <br/> 2. Start acquisition and send commands to LabView water pump controller (optional) <br/> 3. Stop acquisition <br/> 4. Stop acquistion at the end of current repetition <br/> 5. Pause acquisition <br/> 6. Load pipelines settings from <em>PipelineConstructor.ini</em> file <br/>7. Save pipeline settings to a specific location <br/> 8. Show registry keys definitions for adaptive feedback/online image analysis</td>
+<td style="text-align: left">1. Start acquisition <br/> 2. Start acquisition and send commands to LabView water pump controller (optional) <br/> 3. Stop acquisition <br/> 4. Stop acquistion at the end of the current repetition <br/> 5. Pause acquisition <br/> 6. Load pipeline settings from <em>PipelineConstructor.ini</em> file <br/>7. Save pipeline settings to a specific location <br/> 8. Show registry keys definitions for adaptive feedback/online image analysis</td>
 </tr>
 </tbody>
 </table>
 
-<h1 id="toc_16"><a href="#back"><img src="./images/up.PNG"></a> <a name="adaptivefeedback"></a> Adaptive feedback microscopy/online image analysis</h1>
+<h2 id="toc_16"><a href="#back"><img src="./images/up.PNG"></a> <a name = simpleexample></a> Simple workflows with MyPiC</h2>
 
-<p>With the adaptive feedback microscopy capability of MyPiC the user can combine online image analysis and image acquisition to perform:
-* Detection of rare events and start a different imaging protocol
-* Automated FCS and imaging experiments
-* Time-lapse FCS measurements
-* Cell tracking
-* Fluorescence recovery after photobleaching (FRAP) experiments</p>
+<h3 id="toc_17">Glass based reflection autofocus and imaging</h3>
 
-<p>Images are acquired by the microscope and then processed by an image analysis program that is monitoring the arrival of new images to be analyzed. After the image has been analyzed commands are sent to the microscope in order to start a different pipeline or update the XYZ position for tracking an object in space and time. To start a different pipeline upon event detection the settings for the <a href="#trigger">Trigger1 and/or Trigger2</a> must be defined.</p>
+<p>In this workflow at each repetition the microscope acquires a XZ scan and estimates the Z position of the glass reflection line. Imaging is then performed at a certain Z offset from this estimated position.</p>
 
-<p>The communication between the image analysis software is through the windows registry, thus any program that can read and write to the windows registry can be used. An example of an application using ImageJ for online image analysis can be found in </p>
+<p>Define an autofocus job (named e.g. AF) and an imaging job (named e.g. LR). In MyPiC set in the Default pipeline as first task AF with processing <strong>Center of Mass (thr)</strong> and <strong>Track Z</strong>. The second task is LR. Specify a Z offset value to achieve the required distance from the cover glass. </p>
 
-<h2 id="toc_17">Windows registry</h2>
-
-<p>MyPiC communicates with external programs by reading and writing in the Windows Registry </p>
-
-<div><pre><code class="language-none">HKEY_CURRENT_USER\Software\VB and VBA Program Settings\OnlineImageAnalysis\macro</code></pre></div>
-
-<p>This occurs for each imaging job when <strong>Online img. analysis</strong> in the Method of <a href="#taskopt">Processing and Tracking</a> is set. After the acquisition of the corresponding job the key <a href="#codemic"><strong>CodeMic</strong></a> will be set to <code>wait</code>, <a href="#codeoia"><strong>CodeOia</strong></a> to <code>newImage</code> and <a href="#filepath"><strong>filePath</strong></a>  to the name of image to analyze. MyPiC will continuously monitor <strong>CodeMic</strong> until the value changes from <code>wait</code> to one of the other possible values. If <strong>CodeMic</strong> is <code>focus</code>, <code>trigger1</code>, <code>trigger2</code> coordinates from keys <a href="#xyz"><strong>X, Y, Z</strong></a> and <a href="#fcsxyz"><strong>FCSX, FCSY, FCSZ</strong></a> are read. Via the registry the user can also dynamically set bleaching or acquisition <a href="#rois">ROIs</a> for an automated FRAP experiment. The full list of online image analysis keys can be obtained by clicking on the <strong>Show OIA Keys</strong> button of the main Macro window. Here we provide a list of the most important commands.</p>
-
-<div align='center'>
-<img src="./images/windowsRegistryCommands.jpg" width = "600px">
-</div>
-
-<p><a name="codemic"></a></p>
-
-<h4 id="toc_18">Key <strong>CodeMic</strong></h4>
-
-<p>Contains the commands for the microscope </p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>wait</code></td>
-<td>do not progress in imaging</td>
-</tr>
-<tr>
-<td><code>error</code></td>
-<td>the online image analsys pipeline has encountered an error</td>
-</tr>
-<tr>
-<td><code>nothing</code></td>
-<td>Nothing has been found</td>
-</tr>
-<tr>
-<td><code>trigger1</code></td>
-<td>Start <strong>Trigger1</strong> pipeline using values given in <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> registry entries</td>
-</tr>
-<tr>
-<td><code>trigger2</code></td>
-<td>Start <strong>Trigger2</strong> imaging using values given in <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> registry entries</td>
-</tr>
-<tr>
-<td><code>focus</code></td>
-<td>Update XYZ coordinate of current imaging position. This can be used to perform object based tracking</td>
-</tr>
-<tr>
-<td><code>setFcsPos</code></td>
-<td>Read position(s) for FCS measurement from <strong>fcsX</strong>, <strong>fcsY</strong>, <strong>fcsZ</strong>. <br/> Start an FCS experiment if next task in pipeline is a FCS job</td>
-</tr>
-<tr>
-<td><code>setRoi</code></td>
-<td>Read ROIs and update ROIs for subsequent task(s) in pipeline</td>
-</tr>
-</tbody>
-</table>
-
-<p><a name="codeoia"></a></p>
-
-<h4 id="toc_19">Key <strong>CodeOia</strong></h4>
-
-<p>Contains the commands for the image analysis program.</p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>nothing</code></td>
-<td>Nothing to do</td>
-</tr>
-<tr>
-<td><code>newImage</code></td>
-<td>A new image with path <strong>filePath</strong> needs to be analysed</td>
-</tr>
-</tbody>
-</table>
-
-<p><a name="filepath"></a></p>
-
-<h4 id="toc_20">Key <strong>filePath</strong></h4>
-
-<p>Contains the full path of image that needs to be analysed</p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>path/to/image</code></td>
-<td>Path of image to analyse</td>
-</tr>
-</tbody>
-</table>
-
-<p><a name="xyz"></a></p>
-
-<h4 id="toc_21">Keys <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong></h4>
-
-<p>Specifies stage positions. Coordinates with respect to upper left corner of the image (in pixels) and first slice (0,0,0). Several points are separated by <code>;</code></p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>X1;X2;X3;...</code></td>
-<td>X positions with respect to left corner in pixels</td>
-</tr>
-<tr>
-<td><code>Y1;Y2;Y3;...</code></td>
-<td>Y positions with respect to upper corner  in pixels</td>
-</tr>
-<tr>
-<td><code>Z1;Z2;Z3;...</code></td>
-<td>Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used.</td>
-</tr>
-</tbody>
-</table>
-
-<p><a name="fcsxyz"></a></p>
-
-<h4 id="toc_22">Keys <strong>fcsX</strong>, <strong>fcsY</strong>, <strong>fcsZ</strong></h4>
-
-<p>Specifies FCS scanner positions. Coordinates with respect to upper left corner of the image (in pixels) and first slice (0,0,0). Several points are separated by <code>;</code> </p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>X1;X2;X3;...</code></td>
-<td>X positions with respect to left corner in pixels</td>
-</tr>
-<tr>
-<td><code>Y1;Y2;Y3;...</code></td>
-<td>Y positions with respect to upper corner  in pixels</td>
-</tr>
-<tr>
-<td><code>Z1;Z2;Z3;...</code></td>
-<td>Z positions with respect to bottom slice in pixels. If this key is left empty current focus position is used</td>
-</tr>
-</tbody>
-</table>
-
-<p><a name="rois"></a></p>
-
-<h4 id="toc_23">Keys <strong>roiAim</strong>, <strong>roiType</strong>, <strong>roiX</strong>, <strong>roiY</strong></h4>
-
-<p>A ROI is defined by 4 different keys. </p>
-
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td><code>roiAim</code></td>
-<td>This can take the values  <code>nothing</code>, <code>bleach</code>, <code>acquisition</code>, <code>acquisitionBleach</code></td>
-</tr>
-<tr>
-<td><code>roiType</code></td>
-<td>This can take the values <code>circle</code>, <code>rectangle</code>, <code>polyline</code>, <code>ellipse</code></td>
-</tr>
-<tr>
-<td><code>roiX</code></td>
-<td>The X coordinates of the ROI (in pixels) separated by a comma.</td>
-</tr>
-<tr>
-<td><code>roiY</code></td>
-<td>The Y coordinates of the ROI (in pixels) separated by a comma.</td>
-</tr>
-</tbody>
-</table>
-
-<p>For a circle specify 2 points: the center of the circle and one point on the circle.
-For a rectangle specify 2 points: the upper left and lower right corners.
-For a polyline specify at least 3 points.
-For an ellipse specify 3 points: the center of the ellipse and a point on axis1 and axis2, respectively.</p>
-
-<h2 id="toc_24"><a name= trigger></a> Trigger1 and Trigger2 pipelines</h2>
-
-<p>The pipelines <strong>Trigger1</strong> or <strong>Trigger2</strong> are executed when the  command <code>trigger1</code> or <code>trigger2</code>, respectively, is received through the windows registry <a href="#codemic"><strong>CodeMic</strong></a>.  A typical workflow is a multi-position low-resolution imaging using the <strong>Default</strong> pipeline. When objects of interest are detected using online image analysis then the <strong>Trigger1/2</strong> pipeline is started with position(s) specified using the registry keys <a href="#xyz"><strong>X, Y, Z</strong></a>. If no stage coordinates are specified imaging is performed at the current stage and focus position of the <strong>Default</strong> pipeline. </p>
-
-<p>Multiple imaging/stage positions can be imaged sequentially without returning to the <strong>Default</strong> pipeline. </p>
-
-<ol>
-<li>Several positions are specified at once in the registry <a href="#xyz"><strong>X, Y, Z</strong></a> from the analysis of a single image from the <strong>Default</strong> pipeline.</li>
-<li>The start of the <strong>Trigger1/2</strong> pipeline is delayed. The pipeline starts when a certain number of stage positions are specified within a time interval. In this interval the <strong>Default</strong> pipeline continues. </li>
-</ol>
-
-<p>When all repetitions of all positions are finished the imaging continues with the  <strong>Default</strong> pipeline. The setup of the pipelines is similar as for the default pipeline. Within a <strong>Trigger1/2</strong> pipeline additional online image analysis steps can be specified. </p>
-
-<table>
-<thead>
-<tr>
-<th style="text-align: left">Trigger1/2 pipelines</th>
-<th style="text-align: left">Explanations of the buttons</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td style="text-align: left"><img src="./images/PipCon_trigger1.PNG" width = "400px"></td>
-<td style="text-align: left">1. Set thd order of tasks and Z-offset <br/> 2. Specify whether further process task <br/> 3. Set repetitions  <br/> 4. Starts pipeline after <strong>max. waiting (sec)</strong> interval has elapsed. Interval is  <br/> 5.  Start pipeline when at least <strong>max # Pts</strong> stage positions have been specified.  <br/> 6. If <strong>Keep parent position</strong> is unchecked then the stage position <br/>of the <strong>Default</strong> pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position.</td>
-</tr>
-</tbody>
-</table>
-
-<h1 id="toc_25">Example imaging workflows with MyPiC</h1>
-
-<p>Workflows without adaptive feedback do not require any further program.</p>
-
-<h2 id="toc_26">Without adaptive feedback</h2>
-
-<h3 id="toc_27">Glass based reflection autofocus and imaging</h3>
-
-<p>In this workflow at each repetition the microscope acquires a XZ scan and Z-position of the reflection line. Then imaging is performed at a certain offset from this estimated position. 
-In MyPiC set in the Default pipeline as first task AF with processing <strong>Center of Mass (thr)</strong> and <strong>Track Z</strong>. The second task is LR. Specify a Z-offset value to achieve the required distance from the cover glass. </p>
+<p>For the imaging settings  try to use the same light-path for both jobs. For example use 488nm and 561nm laser to image GFP and RFP and 633nm laser to measure the glass surface reflection. For the autofocus choose a XZ line scan with several stacks. In absence of a piezo a larger slice interval and smaller Z range can be used in order to avoid a slow acquisition.</p>
 
 <blockquote>
 <p>For the XZ reflection of glass scan do not use <code>Fast Z line</code>. This mode is not precise enough.</p>
 </blockquote>
 
-<p>Define an autofocus and an imaging and name them AF and LR for example. Try to use the same light-path for both jobs. For example use 433 and 561 laser to image GFP and RFP and 633 to measure the glass surface reflection. For the autofocus choose a XZ line scan with several stacks. In absence of a piezo a larger DZ and smaller Z-range needs to be used in order to attain a fast acquisition.</p>
+<p>Example settings are given here:</p>
 
 <table>
 <thead>
 <tr>
-<th style="text-align: left">**LR imaging **</th>
-<th style="text-align: left"><strong>AF glass reflection</strong></th>
+<th style="text-align: left"><strong>LR imaging settings</strong></th>
+<th style="text-align: left"><strong>AF glass reflection settings</strong></th>
 </tr>
 </thead>
 
@@ -966,8 +738,8 @@ In MyPiC set in the Default pipeline as first task AF with processing <strong>Ce
 <td style="text-align: left"><img src="./images/autofocus_imagingSettings.PNG" width = "300px"></td>
 </tr>
 <tr>
-<td style="text-align: left"><strong>AF Scan mode</strong></td>
-<td style="text-align: left"><strong>AF Z stack</strong></td>
+<td style="text-align: left"><strong>AF scan mode</strong></td>
+<td style="text-align: left"><strong>AF Z-stack</strong></td>
 </tr>
 <tr>
 <td style="text-align: left"><img src="./images/autofocus_scanMode_line.PNG" width = "300px"></td>
@@ -976,123 +748,11 @@ In MyPiC set in the Default pipeline as first task AF with processing <strong>Ce
 </tbody>
 </table>
 
-<h3 id="toc_28">Intensity center of mass based tracking</h3>
+<h3 id="toc_18">Fluorescence intensity center of mass based tracking</h3>
 
-<p>This workflow can be used to perform a tracking of bright objects in low resolution and imaging at high resolution of the object of interest. If several bright objects are in the same field of view than the workflow does not work as it only uses the fluorescence center of mass. </p>
+<p>This workflow can track bright objects at low resolution, followed by imaging the object of interest at high resolution. The pipeline works best for sparse objects. If several bright objects are in the same field of view, the tracking of a single object may fail. </p>
 
-<p>Define two imaging job using the same or similar light-path. Name them LR and HR, respectively. Set a large field of view with few pixels for LR. Add to the default pipeline LR as first task with processing <strong>Center of Mass</strong> and <strong>Track Z</strong>, <strong>Track XY</strong>. Specify the channel to process. Add the HR job as second task. </p>
-
-<h2 id="toc_29"><a name= adaptiveFeedback></a>Using adaptive feedback</h2>
-
-<p>With the adaptive feedback microscopy one can perform complex experiments. We provide here an example for high-throughout F(C)CS and imaging using the ImageJ/FiJi macro <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji">Automated FCS</a> </p>
-
-<h3 id="toc_30">Adaptive feedback automated FC(C)S of single cells</h3>
-
-<p>The workflow can be used to obtain F(C)CS data in high-throuhput. The FCS measurements and images are linked so that the data can be used for FCS-Calibrated imaging.
-For an illustration of the parameters of the image analysis program refer to <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji">https://git.embl.de/politi/adaptive<em>feedback</em>mic_fiji.</a>
-For FCS analysis software and FCS calibrated imaging please refer to <a href="https://git.embl.de/politi/FCSAnalyze/">https://git.embl.de/politi/FCSanalyze.</a></p>
-
-<p>Cells express a fluorescent protein (mEGFP) and their DNA has been stained with SiR-DNA (far red dye). Following imaging and FCS jobs are used in MyPiC</p>
-
-<ul>
-<li>AF: XZ scan with reflection mode on. </li>
-<li>LR: Low resolution image to detect cells expressing the protein at the correct level.</li>
-<li>HR: High-resolution image  is used  to automatically place FCS points. The image can also be used be used for FCS-calibration analysis.</li>
-<li>fcsPOI: FCS settings to measure the fluorescent protein. </li>
-</ul>
-
-<p>A two step workflow is used to find cell of interest and start FCS measurements</p>
-
-<ul>
-<li>Default pipeline: 
-
-<ul>
-<li>task1: A XZ scan to find the reflection of the glass</li>
-<li>task2: A low resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 2). At the end of the image MyPiC waits for a command from <strong>Automated FCS</strong> (process <strong>Online image Analysis</strong>).</li>
-</ul></li>
-<li>Trigger 1: 
-
-<ul>
-<li>task1: A XZ scan to find the reflection of the glass</li>
-<li>task2: A high resolution imaging of the fluorescent protein (Channel 1) and DNA (Channel 3). At the end of the image MyPiC waits for a command from <strong>Automated FCS</strong> (process <strong>Online image Analysis</strong>).</li>
-<li>task3: FCS measurements</li>
-</ul></li>
-</ul>
-
-<table>
-<thead>
-<tr>
-<th style="text-align: left"><strong>JobSetter Imaging</strong></th>
-<th style="text-align: left"><strong>JobSetter FCS</strong></th>
-<th style="text-align: left"><strong>Default pipeline task 1</strong></th>
-<th style="text-align: left"><strong>Default pipeline task 2</strong></th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td style="text-align: left"><img src = './images/fcscalibrated/jobsetter1.png' width = "200px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/jobsetter2.png' width = "200px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/default1.png' width = "200px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/default2.png' width = "200px" ></td>
-</tr>
-<tr>
-<td style="text-align: left"><strong>Trigger1 pipeline task1</strong></td>
-<td style="text-align: left"><strong>Trigger1 pipeline task2</strong></td>
-<td style="text-align: left"><strong>Trigger1 pipeline task3</strong></td>
-<td style="text-align: left"></td>
-</tr>
-<tr>
-<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_1.png' width = "200px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_2.png' width = "200px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/trigger1_3.png' width = "200px" ></td>
-<td style="text-align: left"></td>
-</tr>
-</tbody>
-</table>
-
-<p>The FiJi plugin  <a href="https://git.embl.de/politi/adaptive_feedback_mic_fiji"><strong>Automated FCS</strong></a> is used analyze the image Default pipeline task2 and Trigger1 pipeline task 2. Following parameters are used</p>
-
-<div align = "center" > <img src = './images/fcscalibrated/automatedfcs2.png' width = "400px" ></div> 
-
-<p>The <strong>Automated FCS</strong> plugins performs:</p>
-
-<ul>
-<li><p>Job1: Cell detection using DNA channel. Cells where the fluorescent protein is within a certain range are selected. The coordinates of cells that fulfill all criteria are passed to MyPiC to start the Trigger1 pipeline.</p></li>
-<li><p>Job2: detects cells using the DNA stain. Chooses the cell closest to the center where the fluorescent protein is within a certain range. Determines the coordinates of the FCS measurements and pass their values to MyPiC. In task 3 of Trigger1 MyPiC will start FCS measurements at these positions.</p></li>
-</ul>
-
-<table>
-<thead>
-<tr>
-<th style="text-align: left"><strong>JOB1: Output generated for every processed image</strong></th>
-<th style="text-align: left"><strong>JOB1: Output generated when objects of interest are found</strong></th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td style="text-align: left"><img src = './images/fcscalibrated/example_output.png' width = "400px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/example_output2.png' width = "400px" ></td>
-</tr>
-<tr>
-<td style="text-align: left">Segmentation of the DNA channel (red) returned 17 ROIs. <br/>Only for ROI 10 and 13 is the intensity of the fluorescent protein (green) within the specified range.</td>
-<td style="text-align: left">Outlines for the two cells picked are shown in green.<br/> The coordinates are passed to MyPiC to execute the Trigger1 pipeline for each position.</td>
-</tr>
-<tr>
-<td style="text-align: left"><strong>JOB2: Output generated for every processed image</strong></td>
-<td style="text-align: left"><strong>JOB2: Output generated when objects of interest are found</strong></td>
-</tr>
-<tr>
-<td style="text-align: left"><img src = './images/fcscalibrated/example_output3.png' width = "400px" ></td>
-<td style="text-align: left"><img src = './images/fcscalibrated/example_output4.png' width = "400px" ></td>
-</tr>
-<tr>
-<td style="text-align: left">Segmenation of the DNA channel (red) returned 2 ROIs. <br/> For ROI 1 and 2 the intensity of the fluorescent protein (green) is within the specified range.</td>
-<td style="text-align: left">Cell closest to center of image is picked (green outline).  <br/>The red outline shows a cell that has not been picked because too far from the center of the image.  <br/> Coordinates for the two FCS points are passed to MyPiC.</td>
-</tr>
-</tbody>
-</table>
+<p>Define a low resolution job, named LR, with a large field of view (low zoom) and fast acquisition. Define a high resolution job, named HR. Try to use  similar light-path settings for the two jobs. Add to the default pipeline LR as first task with processing <strong>Center of Mass</strong> and <strong>Track Z</strong>, <strong>Track XY</strong>. Specify the channel to process. Add the HR job as second task.</p>
 
 
 
