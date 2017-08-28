@@ -1,4 +1,4 @@
-# MyPiC adaptive feedback microscopys
+# MyPiC adaptive feedback microscopy
 <a name="back"></a>
 
 With the adaptive feedback microscopy capability of MyPiC the user can combine online image analysis and image acquisition to perform:
