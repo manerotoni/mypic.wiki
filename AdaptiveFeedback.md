@@ -44,7 +44,7 @@ Trigger1/2 pipelines | Explanations of the buttons
 
 
 
-## [<img src="./images/up.PNG">](#back) <a name=adaptiveFeedback></a> Adaptive feedback workflows
+## [<img src="./images/up.PNG">](#back) <a name=adaptive></a> Adaptive feedback workflows
 
 With adaptive feedback microscopy complex experiments can be performed. We provide here an example for high-throughput FC(C)S and imaging using the ImageJ/FiJi macro [Automated FCS](https://git.embl.de/politi/adaptive_feedback_mic_fiji). 
 
