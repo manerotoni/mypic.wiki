@@ -100,6 +100,7 @@ In the JobSetter window the user can create [Imaging](#imagingjob) and [FCS](#fc
 
 >**Caution** Do not load settings from images acquired on a different microscope. This may not work and impair the functionality of the system.
 
+>**Caution** If using Tile imaging and Online image analysis set the Online image stitching threshold to 1. Otherwise the generated image will not have the size expected by the macro. This will impair the computation of new coordinates. 
 
 ###  <a name=jobsetterimaging></a> Create imaging jobs with the JobSetter
 
