@@ -1,6 +1,6 @@
 # Microscopy Pipeline Constructor (MyPiC)
 
-MyPiC is a Visual Basic for Application (VBA) macro for  Zeiss confocal microscopes running with the ZEN software (version black >= ZEN2010). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg, and replaces the AutofocusScreenMacro.
+MyPiC is a Visual Basic for Application (VBA) macro for  Zeiss confocal microscopes running with the ZEN software (version black >= ZEN2010). The macro has been developed in the group of Jan Ellenberg, EMBL, Heidelberg, and replaces the AutofocusScreenMacro. 
 
 The macro allows  
 
@@ -82,7 +82,7 @@ An example workflow using glass reflection autofocus or fluorescence based autof
 	* Glass based reflection and imaging
 	* Fluorescence intensity center of mass based tracking
 
-The interaction with the adaptive feedback microscopy is exaplaied in
+The interaction with the adaptive feedback microscopy is explained in
 
 * [Adaptive feedback microscopy/Online image analysis](./Adaptivefeedback)
 	
@@ -137,6 +137,9 @@ Add task to a Default pipeline | Explanations of the buttons
 For each imaging and FCS [task](#task) several options can be specified. These determine when to execute and save a task. Furthermore,  the user can set a ```Z-offset``` with respect to the reference Z-location (see also [Define stage positions for default pipeline](#positions)).
 
 For imaging tasks the user can specify further processing steps. For instance, the macro can compute a new XYZ position from the center of mass of the fluorescence image. The current reference position can then be updated with the computed new position (options **TrackXY** and/or **TrackZ** are on). This feature is useful to track bright objects in 3D. More complicated processing steps can be achieved when an external image analysis program is used (see also [Adaptive feedback microscopy/Online image analysis](#adaptivefeedback)).
+
+> The computations `Center of mass` and `Center of mass (thr)` within MyPiC do not work with images acquired with the **Airy Detector**. To track objects using the **Airy detector** acquired images refer to the [Adaptive feedback microscopy/Online image analysis](#adaptivefeedback).
+
 
 **Task options**
 <p align= center> <img src="./images/pipcon_track.PNG" width = "400px"> <p/>
