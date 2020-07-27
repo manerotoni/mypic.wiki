@@ -35,8 +35,8 @@ Throughout this manual we will use the following definitions:
 
   Load the macro into ZEN| Explanations of the buttons 
  --------------|----------------------------
- <img src="./images/loadMacro.PNG" width = "400px"> | 1. Load the macro.   Browse to the file *MyPiC.lvb* <br /> or *MyPiC\_ZEN2010.lvb* for older ZEN versions <br /> 2. Run the macro <br /> 3. To insert the macro in your list of macros click on the tab
-  <img src="./images/assignMacro.PNG" width = "400px"> | Provide a *Menu Entry*, a text, and select *MyPiC.lvb* as project
+ <img src="./images/loadMacro.png" width = "400px"> | 1. Load the macro.   Browse to the file *MyPiC.lvb* <br /> or *MyPiC\_ZEN2010.lvb* for older ZEN versions <br /> 2. Run the macro <br /> 3. To insert the macro in your list of macros click on the tab
+  <img src="./images/assignMacro.png" width = "400px"> | Provide a *Menu Entry*, a text, and select *MyPiC.lvb* as project
  
 ### Troubleshooting the installation
 For any issues please contact one of the developers in the Ellenberg group at EMBL, Heidelberg, and provide the version of the software, the full version of your ZEN software (Help->About), and all the *log* and *err* files. If you have a ZEN version higher than 2010  and the macro complains that it does not find ```Zeiss.Micro.AIM.ApplicationInterface.dll```, you may need to register it manually.
@@ -88,12 +88,12 @@ The interaction with the adaptive feedback microscopy is explained in
 	
 
 
-## [<img src="./images/up.PNG">](#back)<a name=jobsetter></a> Create jobs in the JobSetter
+## [<img src="./images/up.png">](#back)<a name=jobsetter></a> Create jobs in the JobSetter
 
 The **JobSetter** is started by clicking on the corresponding button (1) *JobSetter*
 
 
-<div align = "center"><img src="./images/PipCon_upperpart.PNG"> </div>
+<div align = "center"><img src="./images/PipCon_upperpart.png"> </div>
 
 In the JobSetter window the user can create [Imaging](#imagingjob) and [FCS](#fcsjob) jobs to be used in one or several [pipelines](#pipeline). The user specifies acquisition settings within ZEN and then uploads the settings into the VBA macro as a job.  Imaging jobs can also be created by loading a set of microscopy images (czi or lsm format) previously acquired on the same microscope.
 
@@ -106,7 +106,7 @@ In the JobSetter window the user can create [Imaging](#imagingjob) and [FCS](#fc
 
 JobSetter >  Imaging Jobs | Explanations of the buttons
 :-------| :-------------
-<img src="./images/jobSetter.PNG" width = "400px">| 1. Create a new job with the current imaging settings <br /> 2. Load imaging jobs from saved images  <br/> 3. Change name of current job (highlighted job)  <br/> 4. Acquire one or all jobs and save images to disk  <br/> 5. Remove a job from the list <br/> 6. Update current job with settings from ZEN <br/> 7. Load settings of current job into ZEN <br/> 8. Stop acquisition <br/> 9. Acquire current job <br/> 10. List of available jobs <br/> 11. Short description of current highlighted job <br/> 12. Available tracks for current job
+<img src="./images/jobSetter.png" width = "400px">| 1. Create a new job with the current imaging settings <br /> 2. Load imaging jobs from saved images  <br/> 3. Change name of current job (highlighted job)  <br/> 4. Acquire one or all jobs and save images to disk  <br/> 5. Remove a job from the list <br/> 6. Update current job with settings from ZEN <br/> 7. Load settings of current job into ZEN <br/> 8. Stop acquisition <br/> 9. Acquire current job <br/> 10. List of available jobs <br/> 11. Short description of current highlighted job <br/> 12. Available tracks for current job
 
 #### Remarks for the imaging settings
 
@@ -122,16 +122,16 @@ For FCS jobs the loading is similar as for imaging jobs. However, you can't load
 
 JobSetter > FCS Jobs | Explanations of the buttons
 :-------| :------
-<img src="./images/jobSetter_FCS.PNG" width = "400px"> | 1. Switch tab to load jobs for FCS <br /> 2. Add an FCS job. ZEN prompts the user to save the light path configuration <br/>3. Change name of FCS job. <br/> 4. Remove current FCS job <br/> 5. Update current job with settings from ZEN. ZEN promts the user to save the light path configuration  <br/> 6. Load settings of current job into ZEN <br/> 7. Stop acquisition. <br/> 8. Acquire current FCS measurement <br/> 9. List of available FCS jobs <br/> 10. Short description of current job
+<img src="./images/jobSetter_FCS.png" width = "400px"> | 1. Switch tab to load jobs for FCS <br /> 2. Add an FCS job. ZEN prompts the user to save the light path configuration <br/>3. Change name of FCS job. <br/> 4. Remove current FCS job <br/> 5. Update current job with settings from ZEN. ZEN promts the user to save the light path configuration  <br/> 6. Load settings of current job into ZEN <br/> 7. Stop acquisition. <br/> 8. Acquire current FCS measurement <br/> 9. List of available FCS jobs <br/> 10. Short description of current job
 
-## [<img src="./images/up.PNG">](#back)<a name=default></a> Add tasks to the Default Pipeline
+## [<img src="./images/up.png">](#back)<a name=default></a> Add tasks to the Default Pipeline
 In a pipeline the user specifies the sequential order of imaging and FCS tasks from jobs previously loaded into the macro using the JobSetter. For a FCS task, FCS positions need to be specified via the adaptive feedback method otherwise the FCS measurement will not be acquired. The **Default pipeline** is the imaging workflow executed at every position and repetition.
 
 Add task to a Default pipeline | Explanations of the buttons 
 :-------| :-------------
-<img src="./images/PipCon_2DefaultPipeline_select.PNG" width = "400px"> | 1. Open  window (3) with job list to select from <br/> 2. Remove current job in pipeline <br/> 3. Double click on a job to upload it in a pipeline. The GoTo jobs force the switch to a different pipeline
+<img src="./images/PipCon_2DefaultPipeline_select.png" width = "400px"> | 1. Open  window (3) with job list to select from <br/> 2. Remove current job in pipeline <br/> 3. Double click on a job to upload it in a pipeline. The GoTo jobs force the switch to a different pipeline
 
-## [<img src="./images/up.PNG">](#back)<a name=taskopt></a>Set execution, saving, and processing options of a task
+## [<img src="./images/up.png">](#back)<a name=taskopt></a>Set execution, saving, and processing options of a task
 
 
 For each imaging and FCS [task](#task) several options can be specified. These determine when to execute and save a task. Furthermore,  the user can set a ```Z-offset``` with respect to the reference Z-location (see also [Define stage positions for default pipeline](#positions)).
@@ -142,7 +142,7 @@ For imaging tasks the user can specify further processing steps. For instance, t
 
 
 **Task options**
-<p align= center> <img src="./images/pipcon_track.PNG" width = "400px"> <p/>
+<p align= center> <img src="./images/pipcon_track.png" width = "400px"> <p/>
 
 **Explanations of the buttons** 
 
@@ -162,15 +162,15 @@ For imaging tasks the user can specify further processing steps. For instance, t
 
 
 
-## [<img src="./images/up.PNG">](#back)<a name=repetitions></a> Define repetitions
+## [<img src="./images/up.png">](#back)<a name=repetitions></a> Define repetitions
 
 The user needs to define the time interval and number of repetitions executed at every position. Note that compared to ZEN ```Time Series``` mode the hardware time overhead is higher (~0.5-2 sec depending on the settings), limiting the minimal time-interval. The advantage of MyPiC is to perform different types of imaging and optionally to combine the workflow with image analysis at every time-point and position. Each repetition is saved in a seperate file with the suffix *TXXXX*.
 
 Pipeline repetitions | Explanations of the buttons 
 :-------| -------------
-<img src="./images/pipcon_repetitions.PNG" width = "400px"><img src="./images/interval_delay.PNG" width = "400px"> | 1. Delay/interval between images  <br/> 2. Specify if the delay is in seconds or minutes <br/> 3. If checked time, interval is between start of an image and the start of the next image (see image inset) <br/> 4. Number of repetitions
+<img src="./images/pipcon_repetitions.png" width = "400px"><img src="./images/interval_delay.png" width = "400px"> | 1. Delay/interval between images  <br/> 2. Specify if the delay is in seconds or minutes <br/> 3. If checked time, interval is between start of an image and the start of the next image (see image inset) <br/> 4. Number of repetitions
 
-## [<img src="./images/up.PNG">](#back)<a name=positions></a> Define stage positions for the Default Pipeline
+## [<img src="./images/up.png">](#back)<a name=positions></a> Define stage positions for the Default Pipeline
 
 MyPiC allows the user to acquire images using different stage positions. Positions are specified by moving the stage and pressing the **Mark** (8) button in MyPiC. Positions and subpositions can also be loaded from a file.
 
@@ -179,7 +179,7 @@ MyPiC allows the user to acquire images using different stage positions. Positio
 
 Default positions | Example on how (sub)positions are imaged and named
  :---| :---
-<img src="./images/stage_positions.PNG" width = "400px"> |  <img src="./images/grid_subgrid.PNG" width = "200px" >
+<img src="./images/stage_positions.png" width = "400px"> |  <img src="./images/grid_subgrid.png" width = "200px" >
 
 **Explanations of the buttons**
 
@@ -207,13 +207,13 @@ Default positions | Example on how (sub)positions are imaged and named
 
 
 
-##  [<img src="./images/up.PNG">](#back) <a name=saving></a>Define the saving options 
+##  [<img src="./images/up.png">](#back) <a name=saving></a>Define the saving options 
 
 Images and FCS measurements are saved in a main directory specified by the user. A sub-directory per position/subposition is automatically generated.
 
 Saving directory | Explanations of the buttons
 :--- | :---
-<img src="./images/pipcon_saving.PNG" width = "400px"> |  1. Name of main folder <br/> 2. Browse through folders <br/> 3. Prefix before name ID of file <br/> 4. Format of image file. For ***AIRY images*** save as czi only
+<img src="./images/pipcon_saving.png" width = "400px"> |  1. Name of main folder <br/> 2. Browse through folders <br/> 3. Prefix before name ID of file <br/> 4. Format of image file. For ***AIRY images*** save as czi only
 
 > **Airy detector** For images acquired with the Airy detector the user must use the czi format.
 
@@ -240,7 +240,7 @@ DE_WXXXX
 	DE_WXXXX_PYYYY 
 ```
 
-##  [<img src="./images/up.PNG">](#back) <a name=startstop></a> Start acquisition, save and reload settings
+##  [<img src="./images/up.png">](#back) <a name=startstop></a> Start acquisition, save and reload settings
 After all the previous steps have been performed, acquisition can be started from the main menu of MyPiC. To reload an experiment without performing every single step the user requires 
 
 * example files of each imaging and/or FCS job to be loaded into MyPiC with the [JobSetter](#jobsetter)  and the
@@ -250,10 +250,10 @@ A file *PipelineConstructor.ini* is automatically generated when the start butto
 
 Start/stop/saving  | Explanations of the buttons
 :---|:---
-<img src="./images/pipcon_startstop.PNG" width = "400px"> |  1. Start acquisition <br/> 2. Start acquisition and send commands to LabView water pump controller (optional) <br/> 3. Stop acquisition <br/> 4. Stop acquistion at the end of the current repetition <br/> 5. Pause acquisition <br/> 6. Load pipeline settings from *PipelineConstructor.ini* file <br/>7. Save pipeline settings to a specific location <br/> 8. Show registry keys definitions for adaptive feedback/online image analysis
+<img src="./images/pipcon_startstop.png" width = "400px"> |  1. Start acquisition <br/> 2. Start acquisition and send commands to LabView water pump controller (optional) <br/> 3. Stop acquisition <br/> 4. Stop acquistion at the end of the current repetition <br/> 5. Pause acquisition <br/> 6. Load pipeline settings from *PipelineConstructor.ini* file <br/>7. Save pipeline settings to a specific location <br/> 8. Show registry keys definitions for adaptive feedback/online image analysis
 
 
-## [<img src="./images/up.PNG">](#back) <a name = simpleexample></a> Simple workflows with MyPiC
+## [<img src="./images/up.png">](#back) <a name = simpleexample></a> Simple workflows with MyPiC
 
 
 ### Glass based reflection autofocus and imaging
@@ -271,9 +271,9 @@ Example settings are given here:
 
 **LR imaging settings** | **AF glass reflection settings**
 :--- | :---
-<img src="./images/acquisition_imagingSettings.PNG" width = "300px"> | <img src="./images/autofocus_imagingSettings.PNG" width = "300px"> 
+<img src="./images/acquisition_imagingSettings.png" width = "300px"> | <img src="./images/autofocus_imagingSettings.png" width = "300px"> 
 **AF scan mode** | **AF Z-stack**
-<img src="./images/autofocus_scanMode_line.PNG" width = "300px"> | <img src="./images/autofocus_zStack.PNG" width = "300px"> 
+<img src="./images/autofocus_scanMode_line.png" width = "300px"> | <img src="./images/autofocus_zStack.png" width = "300px"> 
 
 
 ### Fluorescence intensity center of mass based tracking

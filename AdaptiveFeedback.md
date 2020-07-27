@@ -23,7 +23,7 @@ The communication between the image analysis software is through the [windows re
 
 
 
-## [<img src="./images/up.PNG">](#back)<a name= trigger></a> Trigger1 and Trigger2 pipelines
+## [<img src="./images/up.png">](#back)<a name= trigger></a> Trigger1 and Trigger2 pipelines
 
 The pipelines **Trigger1** or **Trigger2** are executed when the  command ```trigger1``` or ```trigger2```, respectively, is received through the windows registry [**CodeMic**](#codemic).  A typical workflow is a multi-position low-resolution imaging using the **Default** pipeline. When objects of interest are detected using online image analysis, the **Trigger1/2** pipeline is started with position(s) specified using the registry keys [**X, Y, Z**](#xyz). If no stage coordinates are specified, imaging is performed at the current stage and focus position of the **Default** pipeline. 
 
@@ -39,12 +39,12 @@ When all repetitions of all positions are finished the imaging continues with th
 
 Trigger1/2 pipelines | Explanations of the buttons
 :------------|:---------------------
-<img src="./images/PipCon_trigger1.PNG" width = "400px"> |  1. Set the order of tasks and Z offset <br/> 2. Specify further process task <br/> 3. Set repetitions  <br/> 4. Start pipeline after **max. waiting (sec)** interval has elapsed <br/> 5.  Start pipeline when at least **max. # Pts** stage positions have been specified  <br/> 6. If **Keep parent position** is unchecked, the stage position <br/>of the **Default** pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position. 
+<img src="./images/PipCon_trigger1.png" width = "400px"> |  1. Set the order of tasks and Z offset <br/> 2. Specify further process task <br/> 3. Set repetitions  <br/> 4. Start pipeline after **max. waiting (sec)** interval has elapsed <br/> 5.  Start pipeline when at least **max. # Pts** stage positions have been specified  <br/> 6. If **Keep parent position** is unchecked, the stage position <br/>of the **Default** pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position. 
 
 
 
 
-## [<img src="./images/up.PNG">](#back) <a name=adaptive></a> Adaptive feedback workflows
+## [<img src="./images/up.png">](#back) <a name=adaptive></a> Adaptive feedback workflows
 
 With adaptive feedback microscopy complex experiments can be performed. We provide here an example for high-throughput FC(C)S and imaging using the ImageJ/FiJi macro [Automated FCS](https://git.embl.de/politi/adaptive_feedback_mic_fiji). 
 
@@ -121,7 +121,7 @@ To enable object based tracking the processing settings in **MyPiC** must be `On
 
 
 
-# [<img src="./images/up.PNG">](#back)   <a name=windowsregistry></a> Windows registry commands
+# [<img src="./images/up.png">](#back)   <a name=windowsregistry></a> Windows registry commands
 
 MyPiC communicates with external programs by reading and writing in the Windows Registry:
 
