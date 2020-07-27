@@ -33,8 +33,9 @@ Throughout this manual we will use the following definitions:
 * Copy the file *MyPiC.lvb* (for ZEN2010 use the file *MyPiC\_ZEN2010.lvb*) and the directory  *resources* to a directory that can be accessed from the computer running ZEN
 * In ZEN Open the *Macro* tab (*Alt-F8*), and click on *Edit Macro*
 
-  Load the macro into ZEN| Explanations of the buttons 
- --------------|----------------------------
+
+Load the macro into ZEN| Explanations of the buttons 
+:--------------|:----------------------------
  <img src="./images/loadMacro.png" width = "400px"> | 1. Load the macro.   Browse to the file *MyPiC.lvb* <br /> or *MyPiC\_ZEN2010.lvb* for older ZEN versions <br /> 2. Run the macro <br /> 3. To insert the macro in your list of macros click on the tab
   <img src="./images/assignMacro.png" width = "400px"> | Provide a *Menu Entry*, a text, and select *MyPiC.lvb* as project
  
