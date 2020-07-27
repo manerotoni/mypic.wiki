@@ -39,7 +39,7 @@ When all repetitions of all positions are finished the imaging continues with th
 
 Trigger1/2 pipelines | Explanations of the buttons
 :------------|:---------------------
-<img src="./images/PipCon_trigger1.png" width = "400px"> |  1. Set the order of tasks and Z offset <br/> 2. Specify further process task <br/> 3. Set repetitions  <br/> 4. Start pipeline after **max. waiting (sec)** interval has elapsed <br/> 5.  Start pipeline when at least **max. # Pts** stage positions have been specified  <br/> 6. If **Keep parent position** is unchecked, the stage position <br/>of the **Default** pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position. 
+<img src="./images/PipCon_Trigger1.png" width = "400px"> |  1. Set the order of tasks and Z offset <br/> 2. Specify further process task <br/> 3. Set repetitions  <br/> 4. Start pipeline after **max. waiting (sec)** interval has elapsed <br/> 5.  Start pipeline when at least **max. # Pts** stage positions have been specified  <br/> 6. If **Keep parent position** is unchecked, the stage position <br/>of the **Default** pipeline from which the trigger has been released is deleted. <br/> This option is useful to avoid triggering repeated false positives from the same position. 
 
 
 
